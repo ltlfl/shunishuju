@@ -1,0 +1,305 @@
+2025-11-21 09:40:36,084 - __main__ - INFO - 日志系统初始化完成，将记录到myagent.log文件
+2025-11-21 09:40:36,085 - base_agent.agent_manager - INFO - 创建新会话: cli_session_20251121_094036
+2025-11-21 09:40:38,111 - utils.error_handler - INFO - [cli_session_20251121_094036] [process_query] 处理查询: 女性来自河北省的人有哪些
+2025-11-21 09:40:38,417 - utils.llm_client - INFO - LLM客户端初始化完成，模型: qwen-plus
+2025-11-21 09:40:38,417 - utils.llm_client - INFO - 使用.env文件配置
+2025-11-21 09:40:42,847 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-21 09:40:42,854 - base_agent.agent_manager - INFO - 解析意图成功: data_retrieval
+2025-11-21 09:40:42,854 - base_agent.agent_manager - INFO - 使用Text2SQL处理数据查询: 女性来自河北省的人有哪些
+2025-11-21 09:40:42,855 - text2sql_module.text2sql_processor - INFO - 处理查询 [cli_session_20251121_094036]: 女性来自河北省的人有哪些
+2025-11-21 09:40:43,793 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-21 09:40:43,795 - text2sql_module.text2sql_processor - INFO - 生成的SQL: SELECT `CUST_NAM` FROM customer_info WHERE `GENDER` = '2' AND `ADDRESS` LIKE '%河北省%';
+2025-11-21 09:40:43,797 - text2sql_module.text2sql_processor - INFO - SQL执行成功，原始结果已保留供大模型处理
+2025-11-21 09:40:44,172 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-21 09:40:44,173 - text2sql_module.text2sql_processor - INFO - 查询处理成功，返回2行结果
+2025-11-21 09:40:44,173 - base_agent.agent_manager - INFO - Text2SQL查询成功，返回2行结果
+2025-11-21 09:44:01,715 - __main__ - INFO - 日志系统初始化完成，将记录到myagent.log文件
+2025-11-21 09:44:01,716 - base_agent.agent_manager - INFO - 创建新会话: cli_session_20251121_094401
+2025-11-21 09:44:22,888 - utils.error_handler - INFO - [cli_session_20251121_094401] [process_query] 处理查询: 哪些人来自辽宁省
+2025-11-21 09:44:23,206 - utils.llm_client - INFO - LLM客户端初始化完成，模型: qwen-plus
+2025-11-21 09:44:23,206 - utils.llm_client - INFO - 使用.env文件配置
+2025-11-21 09:44:28,192 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-21 09:44:28,199 - base_agent.agent_manager - INFO - 解析意图成功: data_retrieval
+2025-11-21 09:44:28,199 - base_agent.agent_manager - INFO - 使用Text2SQL处理数据查询: 哪些人来自辽宁省
+2025-11-21 09:44:28,200 - text2sql_module.text2sql_processor - INFO - 处理查询 [cli_session_20251121_094401]: 哪些人来自辽宁省
+2025-11-21 09:44:29,026 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-21 09:44:29,028 - text2sql_module.text2sql_processor - INFO - 生成的SQL: SELECT `CUST_NAM` FROM customer_info WHERE `ADDRESS` LIKE '%辽宁省%';
+2025-11-21 09:44:29,029 - text2sql_module.text2sql_processor - INFO - SQL执行成功，原始结果已保留供大模型处理
+2025-11-21 09:44:29,533 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-21 09:44:29,536 - text2sql_module.text2sql_processor - INFO - 查询处理成功，返回3行结果
+2025-11-21 09:44:29,537 - base_agent.agent_manager - INFO - Text2SQL查询成功，返回3行结果
+2025-11-21 09:44:29,540 - __main__ - INFO - 最终查询结果来自辽宁省的人有：李林、陈辉和吴婷。
+2025-11-21 10:56:04,818 - __main__ - INFO - 日志系统初始化完成，将记录到myagent.log文件
+2025-11-21 10:56:04,818 - base_agent.agent_manager - INFO - 创建新会话: cli_session_20251121_105604
+2025-11-21 10:56:10,081 - utils.error_handler - INFO - [cli_session_20251121_105604] [process_query] 处理查询: 哪些人来自辽宁省
+2025-11-21 10:56:10,394 - utils.llm_client - INFO - LLM客户端初始化完成，模型: qwen-plus
+2025-11-21 10:56:10,394 - utils.llm_client - INFO - 使用.env文件配置
+2025-11-21 10:56:15,913 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-21 10:56:15,920 - base_agent.agent_manager - INFO - 解析意图成功: data_retrieval
+2025-11-21 10:56:15,920 - base_agent.agent_manager - INFO - 使用Text2SQL处理数据查询: 哪些人来自辽宁省
+2025-11-21 10:56:15,921 - text2sql_module.text2sql_processor - INFO - 处理查询 [cli_session_20251121_105604]: 哪些人来自辽宁省
+2025-11-21 10:56:16,746 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-21 10:56:16,747 - text2sql_module.text2sql_processor - INFO - 生成的SQL: SELECT `CUST_NAM` FROM customer_info WHERE `ADDRESS` LIKE '%辽宁省%';
+2025-11-21 10:56:16,749 - text2sql_module.text2sql_processor - INFO - SQL执行成功，原始结果已保留供大模型处理
+2025-11-21 10:56:17,232 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-21 10:56:17,233 - text2sql_module.text2sql_processor - INFO - 查询处理成功，返回3行结果
+2025-11-21 10:56:17,233 - base_agent.agent_manager - INFO - Text2SQL查询成功，返回3行结果
+2025-11-21 10:56:17,235 - __main__ - INFO - 最终查询结果来自辽宁省的人有：李林、陈辉、吴婷。
+2025-11-21 11:23:20,099 - __main__ - INFO - 日志系统初始化完成，将记录到myagent.log文件
+2025-11-21 11:23:20,100 - base_agent.agent_manager - INFO - 创建新会话: cli_session_20251121_112320
+2025-11-21 11:23:35,291 - utils.error_handler - INFO - [cli_session_20251121_112320] [process_query] 处理查询: 找出性别为男性的客户的所有信息
+2025-11-21 11:23:35,616 - utils.llm_client - INFO - LLM客户端初始化完成，模型: qwen-plus
+2025-11-21 11:23:35,616 - utils.llm_client - INFO - 使用.env文件配置
+2025-11-21 11:23:42,384 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-21 11:23:42,392 - base_agent.agent_manager - INFO - 解析意图成功: data_retrieval
+2025-11-21 11:23:42,392 - base_agent.agent_manager - INFO - 使用Text2SQL处理数据查询: 找出性别为男性的客户的所有信息
+2025-11-21 11:23:42,392 - text2sql_module.text2sql_processor - INFO - 处理查询 [cli_session_20251121_112320]: 找出性别为男性的客户的所有信息
+2025-11-21 11:23:43,817 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-21 11:23:43,819 - text2sql_module.text2sql_processor - INFO - 生成的SQL: SELECT `CUST_NO`, `CUST_NAM`, `ID_TYPE`, `ID_NO`, `BIRTH_DT`, `GENDER`, `MOBILE_N`, `ADDRESS`, `OCCUP_CD`, `RISK_LEVEL`, `CUST_STATUS`, `OPEN_ORG` FROM customer_info WHERE `GENDER` = '1';
+2025-11-21 11:23:43,821 - text2sql_module.text2sql_processor - INFO - SQL执行成功，原始结果已保留供大模型处理
+2025-11-21 11:23:51,596 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-21 11:23:51,598 - text2sql_module.text2sql_processor - INFO - 查询处理成功，返回288行结果
+2025-11-21 11:23:51,598 - base_agent.agent_manager - INFO - Text2SQL查询成功，返回288行结果
+2025-11-21 11:23:51,600 - __main__ - INFO - 最终查询结果根据查询结果，性别为男性的客户共有288行数据。以下是部分示例信息：
+
+1. 客户编号：C1178779231191697253，姓名：闭倩，性别：1，身份证号：511901********0925，出生日期：19840102，手机号：13*****3068，地址：吉林省佛山县南溪南京路L座 249663。
+2. 客户编号：C1332300930545077819，姓名：谢峰，性别：1，身份证号：E67684996，出生日期：19800322，手机号：17*****1685，地址：四川省齐齐哈尔市萧山戴路p座 726025。
+3. 客户编号：C1483295667183099926，姓名：钟林，性别：1，身份证号：E18530615，出生日期：19920203，手机号：19*****8344，地址：香港特别行政区大冶市兴山彭街E座 261771。
+4. 客户编号：C1540816135395114740，姓名：吴冬梅，性别：1，身份证号：620401********872X，出生日期：19820507，手机号：17*****5861，地址：重庆市辽阳市锡山呼和浩特街e座 136193。
+5. 客户编号：C1896179073998708285，姓名：陈丽丽，性别：1，身份证号：E14478111，出生日期：19950810，手机号：15*****6977，地址：山西省晶县南湖关岭路k座 274517。
+
+以上是部分客户的详细信息，完整数据包含288条记录。如需进一步分析或提取特定信息，请告知。
+2025-11-21 13:07:08,759 - __main__ - INFO - 日志系统初始化完成，将记录到myagent.log文件
+2025-11-21 13:07:08,760 - base_agent.agent_manager - INFO - 创建新会话: cli_session_20251121_130708
+2025-11-21 13:07:10,716 - utils.error_handler - INFO - [cli_session_20251121_130708] [process_query] 处理查询: 找出性别为男性的客户的所有信息
+2025-11-21 13:07:11,049 - utils.llm_client - INFO - LLM客户端初始化完成，模型: qwen-plus
+2025-11-21 13:07:11,050 - utils.llm_client - INFO - 使用.env文件配置
+2025-11-21 13:07:15,443 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-21 13:07:15,469 - base_agent.agent_manager - INFO - 解析意图成功: data_retrieval
+2025-11-21 13:07:15,470 - base_agent.agent_manager - INFO - 使用Text2SQL处理数据查询: 找出性别为男性的客户的所有信息
+2025-11-21 13:07:15,470 - text2sql_module.text2sql_processor - INFO - 处理查询 [cli_session_20251121_130708]: 找出性别为男性的客户的所有信息
+2025-11-21 13:07:16,599 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-21 13:07:16,601 - text2sql_module.text2sql_processor - INFO - 生成的SQL: SELECT `CUST_NO`, `CUST_NAM`, `ID_TYPE`, `ID_NO`, `BIRTH_DT`, `GENDER`, `MOBILE_N`, `ADDRESS`, `OCCUP_CD`, `RISK_LEVEL`, `CUST_STATUS`, `OPEN_ORG` FROM customer_info WHERE `GENDER` = '1';
+2025-11-21 13:07:16,603 - text2sql_module.text2sql_processor - INFO - SQL执行成功，原始结果已保留供大模型处理
+2025-11-21 13:07:22,712 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-21 13:07:22,715 - text2sql_module.text2sql_processor - INFO - 查询处理成功，返回288行结果
+2025-11-21 13:07:22,716 - base_agent.agent_manager - INFO - Text2SQL查询成功，返回288行结果
+2025-11-21 13:07:22,723 - __main__ - INFO - 最终查询结果根据查询结果，共有288条性别为男性的客户信息。以下是部分示例数据：
+
+1. 客户编号：C1178779231191697253，姓名：闭倩，性别：男，身份证号：511901********0925，出生日期：19840102，手机号：13*****3068，地址：吉林省佛山县南溪南京路L座 249663。
+2. 客户编号：C1332300930545077819，姓名：谢峰，性别：男，身份证号：E67684996，出生日期：19800322，手机号：17*****1685，地址：四川省齐齐哈尔市萧山戴路p座 726025。
+3. 客户编号：C1483295667183099926，姓名：钟林，性别：男，身份证号：E18530615，出生日期：19920203，手机号：19*****8344，地址：香港特别行政区大冶市兴山彭街E座 261771。
+4. 客户编号：C1540816135395114740，姓名：吴冬梅，性别：男，身份证号：620401********872X，出生日期：19820507，手机号：17*****5861，地址：重庆市辽阳市锡山呼和浩特街e座 136193。
+5. 客户编号：C1896179073998708285，姓名：陈丽丽，性别：男，身份证号：E14478111，出生日期：19950810，手机号：15*****6977，地址：山西省晶县南湖关岭路k座 274517。
+
+以上是部分客户的详细信息，完整数据包含288条记录。如需进一步分析或提取特定信息，请告知。
+2025-11-21 13:08:01,892 - utils.error_handler - INFO - [cli_session_20251121_130708] [process_query] 处理查询: 给出客户编号：C1896179073998708285的客户的所有表的信息
+2025-11-21 13:08:07,410 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-21 13:08:07,411 - base_agent.agent_manager - INFO - 解析意图成功: data_retrieval
+2025-11-21 13:08:07,411 - base_agent.agent_manager - INFO - 使用Text2SQL处理数据查询: 给出客户编号：C1896179073998708285的客户的所有表的信息
+2025-11-21 13:08:07,412 - text2sql_module.text2sql_processor - INFO - 处理查询 [cli_session_20251121_130708]: 给出客户编号：C1896179073998708285的客户的所有表的信息
+2025-11-21 13:08:08,768 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-21 13:08:08,771 - text2sql_module.text2sql_processor - INFO - 生成的SQL: SELECT `CUST_NO`, `CUST_NAM`, `ID_TYPE`, `ID_NO`, `BIRTH_DT`, `GENDER`, `MOBILE_N`, `ADDRESS`, `OCCUP_CD`, `RISK_LEVEL`, `CUST_STATUS`, `OPEN_ORG` FROM customer_info WHERE `CUST_NO` = 'C1896179073998708285';
+2025-11-21 13:08:08,774 - text2sql_module.text2sql_processor - INFO - SQL执行成功，原始结果已保留供大模型处理
+2025-11-21 13:08:11,731 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-21 13:08:11,732 - text2sql_module.text2sql_processor - INFO - 查询处理成功，返回12行结果
+2025-11-21 13:08:11,732 - base_agent.agent_manager - INFO - Text2SQL查询成功，返回12行结果
+2025-11-21 13:08:11,734 - __main__ - INFO - 最终查询结果客户编号为 **C1896179073998708285** 的客户信息如下：
+
+- **客户编号（CUST_NO）**：C1896179073998708285  
+- **客户姓名（CUST_NAM）**：陈丽丽  
+- **证件类型（ID_TYPE）**：02  
+- **证件号码（ID_NO）**：E14478111  
+- **出生日期（BIRTH_DT）**：19950810  
+- **性别（GENDER）**：1  
+- **手机号码（MOBILE_N）**：15*****6977  
+- **地址（ADDRESS）**：山西省晶县南湖关岭路k座 274517  
+- **职业代码（OCCUP_CD）**：202028  
+- **风险等级（RISK_LEVEL）**：01  
+- **客户状态（CUST_STATUS）**：0  
+- **开户机构（OPEN_ORG）**：110004696  
+
+以上是该客户的所有相关信息。
+2025-11-21 13:16:19,517 - __main__ - INFO - 日志系统初始化完成，将记录到myagent.log文件
+2025-11-21 13:16:19,518 - base_agent.agent_manager - INFO - 创建新会话: cli_session_20251121_131619
+2025-11-21 13:16:22,648 - utils.error_handler - INFO - [cli_session_20251121_131619] [process_query] 处理查询: 给出客户编号：C1896179073998708285的客户的所有表的信息
+2025-11-21 13:16:22,972 - utils.llm_client - INFO - LLM客户端初始化完成，模型: qwen-plus
+2025-11-21 13:16:22,972 - utils.llm_client - INFO - 使用.env文件配置
+2025-11-21 13:16:27,867 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-21 13:16:27,876 - base_agent.agent_manager - INFO - 解析意图成功: data_retrieval
+2025-11-21 13:16:27,876 - base_agent.agent_manager - INFO - 使用Text2SQL处理数据查询: 给出客户编号：C1896179073998708285的客户的所有表的信息
+2025-11-21 13:16:27,876 - text2sql_module.text2sql_processor - INFO - 处理查询 [cli_session_20251121_131619]: 给出客户编号：C1896179073998708285的客户的所有表的信息
+2025-11-21 13:16:35,188 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-21 13:16:35,190 - text2sql_module.text2sql_processor - INFO - 生成的SQL: SELECT * FROM customer_info INNER JOIN deposit_business ON customer_info.CUST_NO = deposit_business.CUST_NO INNER JOIN loan_business ON customer_info.CUST_NO = loan_business.CUST_NO INNER JOIN product_info ON (deposit_business.PROD_CD = product_info.PROD_CD OR loan_business.PROD_CD = product_info.PROD_CD) WHERE customer_info.CUST_NO = 'C1896179073998708285'
+2025-11-21 13:16:35,193 - text2sql_module.text2sql_processor - INFO - SQL执行成功，原始结果已保留供大模型处理
+2025-11-21 13:16:49,432 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-21 13:16:49,436 - text2sql_module.text2sql_processor - INFO - 查询处理成功，返回86行结果
+2025-11-21 13:16:49,436 - base_agent.agent_manager - INFO - Text2SQL查询成功，返回86行结果
+2025-11-21 13:16:49,445 - __main__ - INFO - 最终查询结果客户编号为 **C1896179073998708285** 的客户信息如下：
+
+### 客户基本信息：
+- **客户编号（CUST_NO）**：C1896179073998708285  
+- **姓名（NAME）**：陈丽丽  
+- **证件类型（ID_TYPE）**：02  
+- **证件号码（ID_NO）**：E14478111  
+- **出生日期（BIRTH_DATE）**：19950810  
+- **性别（GENDER）**：1  
+- **手机号码（MOBILE_PHONE）**：15*****6977  
+- **地址（ADDRESS）**：山西省晶县南湖关岭路k座 274517  
+- **职业代码（OCCUPATION_CODE）**：202028  
+- **学历代码（EDUCATION_CODE）**：01  
+- **婚姻状况（MARITAL_STATUS）**：0  
+- **组织机构代码（ORGANIZATION_CODE）**：110004696  
+- **银行卡号（ACCOUNT_NO）**：6222023454230047613  
+
+---
+
+### 存款业务信息：
+1. **存款编号（DEP_NO）**：DEP2024003  
+   - **产品代码（PROD_CD）**：DEP02  
+   - **账户余额（BALANCE）**：Decimal('0.00')  
+   - **可用余额（AVAIL_BALANCE）**：Decimal('763167.70')  
+   - **冻结金额（FROZEN_AMOUNT）**：Decimal('0.00')  
+   - **到期日（MATURITY_DATE）**：20250727  
+   - **生效日期（EFFECTIVE_DATE）**：20250918  
+   - **本金（PRINCIPAL）**：Decimal('610534.16')  
+   - **贷款编号（LOAN_NO）**：LN20240568723429693454  
+   - **贷款产品代码（LOAN_PROD_CD）**：PDL02  
+   - **贷款总额（LOAN_AMOUNT）**：Decimal('1276211.90')  
+   - **已还金额（PAID_AMOUNT）**：Decimal('1098407.98')  
+   - **起始日期（START_DATE）**：20230912  
+   - **结束日期（END_DATE）**：20300227  
+   - **利率（RATE）**：Decimal('4.4177')  
+   - **产品类型（PROD_TYPE）**：PDL  
+   - **产品名称（PROD_NAME）**：1年定期存款  
+   - **产品类别（PROD_CATEGORY）**：DEP  
+   - **产品子类（SUB_PRODCAT）**：DEP02  
+   - **初始金额（INITIAL_AMT）**：Decimal('1000.00')  
+   - **期限（TERM）**：360  
+   - **利率（INTEREST_RATE）**：Decimal('1.5000')  
+   - **状态（STATUS）**：0  
+
+2. **存款编号（DEP_NO）**：LN2024002  
+   - **产品代码（PROD_CD）**：PDL02  
+   - **账户余额（BALANCE）**：Decimal('0.00')  
+   - **可用余额（AVAIL_BALANCE）**：Decimal('763167.70')  
+   - **冻结金额（FROZEN_AMOUNT）**：Decimal('0.00')  
+   - **到期日（MATURITY_DATE）**：20250727  
+   - **生效日期（EFFECTIVE_DATE）**：20250918  
+   - **本金（PRINCIPAL）**：Decimal('610534.16')  
+   - **贷款编号（LOAN_NO）**：LN20240568723429693454  
+   - **贷款产品代码（LOAN_PROD_CD）**：PDL02  
+   - **贷款总额（LOAN_AMOUNT）**：Decimal('1276211.90')  
+   - **已还金额（PAID_AMOUNT）**：Decimal('1098407.98')  
+   - **起始日期（START_DATE）**：20230912  
+   - **结束日期（END_DATE）**：20300227  
+   - **利率（RATE）**：Decimal('4.4177')  
+   - **产品类型（PROD_TYPE）**：PDL  
+   - **产品名称（PROD_NAME）**：个人消费贷款  
+   - **产品类别（PROD_CATEGORY）**：LN  
+   - **产品子类（SUB_PRODCAT）**：PDL02  
+   - **初始金额（INITIAL_AMT）**：Decimal('0.00')  
+   - **期限（TERM）**：None  
+   - **利率（INTEREST_RATE）**：Decimal('6.8000')  
+   - **状态（STATUS）**：0  
+
+---
+
+### 其他信息：
+- **产品代码（PROD_CD）**：DEP02、PDL02  
+- **产品名称（PROD_NAME）**：1年定期存款、个人消费贷款  
+- **产品类型（PROD_TYPE）**：DEP、LN  
+- **产品类别（PROD_CATEGORY）**：DEP02、PDL02  
+- **利率（RATE）**：4.4177、6.8000  
+- **状态（STATUS）**：0  
+
+以上是该客户的所有相关信息。
+2025-11-21 13:23:47,464 - __main__ - INFO - 日志系统初始化完成，将记录到myagent.log文件
+2025-11-21 13:23:47,464 - base_agent.agent_manager - INFO - 创建新会话: cli_session_20251121_132347
+2025-11-21 13:24:02,358 - utils.error_handler - INFO - [cli_session_20251121_132347] [process_query] 处理查询: 给出客户编号：C1896179073998708285的客户的所有表的信息
+2025-11-21 13:24:02,673 - utils.llm_client - INFO - LLM客户端初始化完成，模型: qwen-plus
+2025-11-21 13:24:02,674 - utils.llm_client - INFO - 使用.env文件配置
+2025-11-21 13:24:10,774 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-21 13:24:10,784 - base_agent.agent_manager - INFO - 解析意图成功: data_retrieval
+2025-11-21 13:24:10,784 - base_agent.agent_manager - INFO - 使用Text2SQL处理数据查询: 给出客户编号：C1896179073998708285的客户的所有表的信息
+2025-11-21 13:24:10,785 - text2sql_module.text2sql_processor - INFO - 处理查询 [cli_session_20251121_132347]: 给出客户编号：C1896179073998708285的客户的所有表的信息
+2025-11-21 13:24:17,499 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-21 13:24:17,503 - text2sql_module.text2sql_processor - INFO - 生成的SQL: SELECT customer_info.*, deposit_business.*, loan_business.*, product_info.* FROM customer_info INNER JOIN deposit_business ON customer_info.CUST_NO = deposit_business.CUST_NO INNER JOIN loan_business ON customer_info.CUST_NO = loan_business.CUST_NO INNER JOIN product_info ON (deposit_business.PROD_CD = product_info.PROD_CD OR loan_business.PROD_CD = product_info.PROD_CD) WHERE customer_info.CUST_NO = 'C1896179073998708285'
+2025-11-21 13:24:17,515 - text2sql_module.text2sql_processor - INFO - SQL执行成功，原始结果已保留供大模型处理
+2025-11-21 13:24:38,211 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-21 13:24:38,215 - text2sql_module.text2sql_processor - INFO - 查询处理成功，返回86行结果
+2025-11-21 13:24:38,216 - base_agent.agent_manager - INFO - Text2SQL查询成功，返回86行结果
+2025-11-21 13:24:38,222 - __main__ - INFO - 查询成功完成，已显示解释结果
+2025-11-21 13:29:26,323 - __main__ - INFO - 日志系统初始化完成，将记录到myagent.log文件
+2025-11-21 13:29:26,324 - base_agent.agent_manager - INFO - 创建新会话: cli_session_20251121_132926
+2025-11-21 13:33:17,094 - utils.error_handler - INFO - [cli_session_20251121_132926] [process_query] 处理查询: 给出客户编号：C1896179073998708285的客户的所有表的信息
+2025-11-21 13:33:17,468 - utils.llm_client - INFO - LLM客户端初始化完成，模型: qwen-plus
+2025-11-21 13:33:17,468 - utils.llm_client - INFO - 使用.env文件配置
+2025-11-21 13:33:25,355 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-21 13:33:25,369 - base_agent.agent_manager - INFO - 解析意图成功: data_retrieval
+2025-11-21 13:33:25,370 - base_agent.agent_manager - INFO - 使用Text2SQL处理数据查询: 给出客户编号：C1896179073998708285的客户的所有表的信息
+2025-11-21 13:33:25,370 - text2sql_module.text2sql_processor - INFO - 处理查询 [cli_session_20251121_132926]: 给出客户编号：C1896179073998708285的客户的所有表的信息
+2025-11-21 13:33:32,846 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-21 13:33:32,848 - text2sql_module.text2sql_processor - INFO - 生成的SQL: SELECT * FROM customer_info INNER JOIN deposit_business ON customer_info.CUST_NO = deposit_business.CUST_NO INNER JOIN loan_business ON customer_info.CUST_NO = loan_business.CUST_NO INNER JOIN product_info ON (deposit_business.PROD_CD = product_info.PROD_CD OR loan_business.PROD_CD = product_info.PROD_CD) WHERE customer_info.CUST_NO = 'C1896179073998708285';
+2025-11-21 13:33:32,850 - text2sql_module.text2sql_processor - INFO - SQL执行成功，原始结果已保留供大模型处理
+2025-11-21 13:33:49,436 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-21 13:33:49,438 - text2sql_module.text2sql_processor - INFO - 查询处理成功，返回86行结果
+2025-11-21 13:33:49,438 - base_agent.agent_manager - INFO - Text2SQL查询成功，返回86行结果
+2025-11-21 13:33:49,442 - __main__ - INFO - 查询成功完成，已显示解释结果
+2025-11-21 13:48:35,603 - __main__ - INFO - 日志系统初始化完成，将记录到myagent.log文件
+2025-11-21 13:48:35,604 - base_agent.agent_manager - INFO - 创建新会话: cli_session_20251121_134835
+2025-11-21 13:48:38,082 - utils.error_handler - INFO - [cli_session_20251121_134835] [process_query] 处理查询: 给出客户编号：C1896179073998708285的客户的所有表的信息
+2025-11-21 13:48:38,422 - utils.llm_client - INFO - LLM客户端初始化完成，模型: qwen-plus
+2025-11-21 13:48:38,422 - utils.llm_client - INFO - 使用.env文件配置
+2025-11-21 13:48:45,753 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-21 13:48:45,760 - base_agent.agent_manager - INFO - 解析意图成功: data_retrieval
+2025-11-21 13:48:45,761 - base_agent.agent_manager - INFO - 使用Text2SQL处理数据查询: 给出客户编号：C1896179073998708285的客户的所有表的信息
+2025-11-21 13:48:45,761 - text2sql_module.text2sql_processor - INFO - 处理查询 [cli_session_20251121_134835]: 给出客户编号：C1896179073998708285的客户的所有表的信息
+2025-11-21 13:48:51,712 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-21 13:48:51,714 - text2sql_module.text2sql_processor - INFO - 生成的SQL: SELECT customer_info.*, deposit_business.*, loan_business.*, product_info.* FROM customer_info INNER JOIN deposit_business ON customer_info.CUST_NO = deposit_business.CUST_NO INNER JOIN loan_business ON customer_info.CUST_NO = loan_business.CUST_NO INNER JOIN product_info ON (deposit_business.PROD_CD = product_info.PROD_CD OR loan_business.PROD_CD = product_info.PROD_CD) WHERE customer_info.CUST_NO = 'C1896179073998708285';
+2025-11-21 13:48:51,719 - text2sql_module.text2sql_processor - INFO - SQL执行成功，返回1行结果
+2025-11-21 13:49:10,765 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-21 13:49:10,767 - text2sql_module.text2sql_processor - INFO - 查询处理成功，返回1行结果
+2025-11-21 13:49:10,768 - base_agent.agent_manager - INFO - Text2SQL查询成功，返回1行结果
+2025-11-21 13:49:10,776 - __main__ - INFO - 查询成功完成，已显示解释结果
+2025-11-21 14:01:07,364 - logger_set - INFO - 日志系统初始化完成，将记录到myagent.log文件
+2025-11-21 14:01:07,365 - test_auto_init - INFO - 这是通过get_logger自动初始化的日志信息
+2025-11-21 14:01:07,365 - test_auto_init - WARNING - 这是通过get_logger自动初始化的警告信息
+2025-11-21 14:01:07,366 - test_manual_init - INFO - 这是通过手动init_logger初始化的日志信息
+2025-11-21 14:01:07,366 - test_manual_init - ERROR - 这是通过手动init_logger初始化的错误信息
+2025-11-21 14:01:07,366 - test_no_repeat_init - INFO - 第一次初始化后的日志
+2025-11-21 14:01:07,366 - test_no_repeat_init - INFO - 尝试再次初始化后的日志
+2025-11-21 14:01:24,019 - logger_set - INFO - 日志系统初始化完成，将记录到myagent.log文件
+2025-11-21 14:01:24,020 - __main__ - INFO - 使用封装的日志系统初始化完成
+2025-11-21 14:01:24,020 - base_agent.agent_manager - INFO - 创建新会话: cli_session_20251121_140124
+2025-11-21 14:01:47,202 - utils.error_handler - INFO - [cli_session_20251121_140124] [process_query] 处理查询: 男客户一共多少人？
+2025-11-21 14:01:47,512 - utils.llm_client - INFO - LLM客户端初始化完成，模型: qwen-plus
+2025-11-21 14:01:47,513 - utils.llm_client - INFO - 使用.env文件配置
+2025-11-21 14:01:53,133 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-21 14:01:53,153 - base_agent.agent_manager - INFO - 解析意图成功: data_count
+2025-11-21 14:01:53,154 - base_agent.agent_manager - INFO - 使用Text2SQL处理数据查询: 男客户一共多少人？
+2025-11-21 14:01:53,154 - text2sql_module.text2sql_processor - INFO - 处理查询 [cli_session_20251121_140124]: 男客户一共多少人？
+2025-11-21 14:01:55,201 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-21 14:01:55,202 - text2sql_module.text2sql_processor - INFO - 生成的SQL: SELECT COUNT(*) AS male_customer_count FROM customer_info WHERE GENDER = '1'
+2025-11-21 14:01:55,204 - text2sql_module.text2sql_processor - INFO - SQL执行成功，返回1行结果
+2025-11-21 14:01:55,498 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-21 14:01:55,499 - text2sql_module.text2sql_processor - INFO - 查询处理成功，返回1行结果
+2025-11-21 14:01:55,499 - base_agent.agent_manager - INFO - Text2SQL查询成功，返回1行结果
+2025-11-21 14:01:55,500 - __main__ - INFO - 查询成功完成，已显示解释结果
+2025-11-21 14:03:27,367 - logger_set - INFO - 日志系统初始化完成，将记录到myagent.log文件
+2025-11-21 14:03:27,368 - __main__ - INFO - 使用封装的日志系统初始化完成
+2025-11-21 14:03:27,368 - base_agent.agent_manager - INFO - 创建新会话: cli_session_20251121_140327
+2025-11-21 14:03:34,323 - utils.error_handler - INFO - [cli_session_20251121_140327] [process_query] 处理查询: 女客户一共多少人？
+2025-11-21 14:03:34,648 - utils.llm_client - INFO - LLM客户端初始化完成，模型: qwen-plus
+2025-11-21 14:03:34,649 - utils.llm_client - INFO - 使用.env文件配置
+2025-11-21 14:03:43,476 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-21 14:03:43,482 - base_agent.agent_manager - INFO - 解析意图成功: data_count
+2025-11-21 14:03:43,483 - base_agent.agent_manager - INFO - 使用Text2SQL处理数据查询: 女客户一共多少人？
+2025-11-21 14:03:43,483 - text2sql_module.text2sql_processor - INFO - 处理查询 [cli_session_20251121_140327]: 女客户一共多少人？
+2025-11-21 14:03:45,347 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-21 14:03:45,348 - text2sql_module.text2sql_processor - INFO - 生成的SQL: SELECT COUNT(*) AS female_customer_count FROM customer_info WHERE GENDER = '2'
+2025-11-21 14:03:45,350 - text2sql_module.text2sql_processor - INFO - SQL执行成功，返回1行结果
+2025-11-21 14:03:45,633 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-21 14:03:45,637 - text2sql_module.text2sql_processor - INFO - 查询处理成功，返回1行结果
+2025-11-21 14:03:45,638 - base_agent.agent_manager - INFO - Text2SQL查询成功，返回1行结果
+2025-11-21 14:03:45,641 - __main__ - INFO - 女客户一共有26人。,查询成功完成，已显示解释结果
