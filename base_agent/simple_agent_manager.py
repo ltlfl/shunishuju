@@ -123,18 +123,48 @@ class AgentRegistry:
 
 
 class SimpleAgentManager:
-    """精简版Agent管理器 - 核心管理类"""
+    """精简版Agent管理器 - 核心控制类"""
     
     def __init__(self, config: Optional[Dict[str, Any]] = None):
-        """初始化精简版agent管理器"""
+        """初始化Agent管理器"""
         self.config = config or {}
         self.session_manager = SessionManager()
         self.agent_registry = AgentRegistry()
         self.error_handler = BaseErrorHandler()
         
-        # 注册代理（延迟加载或按需加载）
+        # 注册代理
         self._register_agents()
+        
         logger.info("精简版Agent管理器初始化完成")
+    
+    def create_session(self, session_id: str, user_id: Optional[str] = None) -> str:
+        """创建会话"""
+        return self.session_manager.create_session(session_id, user_id)
+    
+    def get_conversation_history(self, session_id: str) -> Dict[str, Any]:
+        """获取对话历史"""
+        context = self.session_manager.get_context(session_id)
+        if context:
+            return {
+                'success': True,
+                'history': context.history,
+                'session_id': session_id
+            }
+        else:
+            return self.error_handler.create_error_response(f"会话 {session_id} 不存在", session_id)
+    
+    def clear_conversation(self, session_id: str) -> Dict[str, Any]:
+        """清空对话历史"""
+        context = self.session_manager.get_context(session_id)
+        if context:
+            context.history = []
+            return {
+                'success': True,
+                'message': "对话历史已清空",
+                'session_id': session_id
+            }
+        else:
+            return self.error_handler.create_error_response(f"会话 {session_id} 不存在", session_id)
     
     def _register_agents(self):
         """注册功能性代理"""
@@ -277,6 +307,100 @@ class SimpleAgentManager:
         
         return response
     
+    @BaseErrorHandler.handle_error
+    def _handle_table_info(self, query: str, entities: Dict[str, Any], session_id: str) -> Dict[str, Any]:
+        """处理表信息查询"""
+        asset_understanding = self.agent_registry.get_agent('metadata', 'understanding')
+        if not asset_understanding:
+            return self.error_handler.create_error_response("元数据理解代理未注册", session_id)
+        
+        if 'tables' not in entities or not entities['tables']:
+            return self.error_handler.create_error_response("未指定要查询的表名", session_id)
+        
+        table_name = entities['tables'][0]  # 取第一个表名
+        result = asset_understanding.analyze_table_structure(table_name)
+        
+        if result['success']:
+            # 获取字段语义分析（如果可用）
+            field_analysis = asset_understanding.analyze_field_semantics(table_name)
+            if field_analysis.get('success'):
+                result['field_semantics'] = field_analysis.get('fields', [])
+        
+        # 记录助手回复
+        self.session_manager.add_to_history(session_id, 'assistant', 
+                                          f"已获取表 {table_name} 的详细信息")
+        
+        result['session_id'] = session_id
+        return result
+    
+    @BaseErrorHandler.handle_error
+    def _handle_schema_query(self, query: str, entities: Dict[str, Any], session_id: str) -> Dict[str, Any]:
+        """处理模式查询"""
+        try:
+            from utils.database import db_manager
+            tables = db_manager.get_all_tables()
+            
+            # 获取推荐表
+            recommendations = []
+            data_recommender = self.agent_registry.get_agent('metadata', 'recommender')
+            if data_recommender:
+                recommendations = data_recommender.recommend_tables(query)
+            
+            response = {
+                'success': True,
+                'intent': 'schema_query',
+                'tables': tables,
+                'recommendations': recommendations,
+                'session_id': session_id
+            }
+            
+            # 记录助手回复
+            self.session_manager.add_to_history(session_id, 'assistant', 
+                                              f"已获取数据库模式信息，共{len(tables)}个表")
+            
+            return response
+        except Exception as e:
+            return self.error_handler.create_error_response(f"获取模式信息失败: {str(e)}", session_id)
+    
+    @BaseErrorHandler.handle_error
+    def _handle_conversation_query(self, query: str, entities: Dict[str, Any], session_id: str) -> Dict[str, Any]:
+        """处理对话查询"""
+        query_lower = query.lower()
+        
+        responses = {
+            ('你是谁', '你是什么'): "我是多智能体数据查询系统，可以帮助您：\n• 自然语言查询数据库\n• 生成SQL代码\n• 分析数据结构\n• 提供查询建议",
+            ('你能做什么', '功能'): "我可以帮您：\n• 使用自然语言查询数据库数据\n• 生成和执行SQL语句\n• 分析数据库表结构\n• 提供数据查询建议\n• 支持多种查询类型（检索、分析、统计等）",
+            ('怎么用', '如何使用'): "使用方法：\n1. 直接输入自然语言查询，如'显示所有用户信息'\n2. 使用'sql <查询>'命令进行Text2SQL查询\n3. 使用'tables'命令查看所有表\n4. 使用'table <表名>'查看表结构\n5. 输入'help'查看更多帮助",
+            ('帮助', 'help'): "帮助信息：\n• 自然语言查询：直接输入问题\n• SQL查询：sql <查询内容>\n• 查看表列表：tables\n• 查看表结构：table <表名>\n• 查看状态：status\n• 查看历史：history\n• 清除历史：clear\n• 退出：quit/exit"
+        }
+        
+        response_text = None
+        for keywords, text in responses.items():
+            if any(keyword in query_lower for keyword in keywords):
+                response_text = text
+                break
+        
+        if not response_text:
+            response_text = "我理解您的问题，但我主要专注于数据查询相关任务。您可以：\n• 询问数据库相关的问题\n• 请求生成SQL查询\n• 查看表结构和数据\n• 输入'help'查看更多功能"
+        
+        response = {
+            'success': True,
+            'intent': 'conversation',
+            'message': response_text,
+            'suggestions': [
+                '查询所有表的信息',
+                '获取特定表的结构',
+                '执行数据查询',
+                '分析字段含义'
+            ],
+            'session_id': session_id
+        }
+        
+        # 记录助手回复
+        self.session_manager.add_to_history(session_id, 'assistant', response_text)
+        
+        return response
+    
     def _handle_general_query(self, query: str, entities: Dict[str, Any], session_id: str) -> Dict[str, Any]:
         """处理通用查询"""
         suggestions = self._generate_query_suggestions(query)
@@ -351,7 +475,8 @@ def get_manager(config: Optional[Dict[str, Any]] = None) -> SimpleAgentManager:
     if _simple_manager is None:
         _simple_manager = SimpleAgentManager(config)
     return _simple_manager
-
+#所谓函数式api其实就是让我们在调用的时候不需要实例化，直接调用函数即可
+#result = get_manager().process_query(query, session_id)-》result = process_query(query, session_id)
 def process_query(query: str, session_id: str = 'default') -> Dict[str, Any]:
     """函数式API：处理查询"""
     return get_manager().process_query(query, session_id)

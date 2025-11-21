@@ -186,7 +186,7 @@ class MultiAgentCLI:
         print(f"🔍 使用Text2SQL处理查询: {query}")
         
         try:
-            result = self.agent_manager.process_text2sql_query(query, self.session_id)
+            result = agent_manager.process_text2sql_query(query, self.session_id)
             self.display_text2sql_result(result)
         except Exception as e:
             print(f"❌ Text2SQL查询处理失败: {e}")

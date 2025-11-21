@@ -303,3 +303,62 @@
 2025-11-21 14:03:45,637 - text2sql_module.text2sql_processor - INFO - 查询处理成功，返回1行结果
 2025-11-21 14:03:45,638 - base_agent.agent_manager - INFO - Text2SQL查询成功，返回1行结果
 2025-11-21 14:03:45,641 - __main__ - INFO - 女客户一共有26人。,查询成功完成，已显示解释结果
+2025-11-21 15:17:01,715 - logger_set - INFO - 日志系统初始化完成，将记录到myagent.log文件
+2025-11-21 15:17:01,716 - __main__ - INFO - 使用封装的日志系统初始化完成
+2025-11-21 15:17:01,716 - __main__ - ERROR - 系统启动失败: 'SimpleAgentManager' object has no attribute 'create_session'
+2025-11-21 15:18:48,753 - logger_set - INFO - 日志系统初始化完成，将记录到myagent.log文件
+2025-11-21 15:18:48,753 - __main__ - INFO - 使用封装的日志系统初始化完成
+2025-11-21 15:18:48,754 - base_agent.simple_agent_manager - INFO - 创建新会话: cli_session_20251121_151848
+2025-11-21 15:18:52,215 - base_agent.simple_agent_manager - INFO - 处理查询: 女客户一共多少人？
+2025-11-21 15:18:53,219 - utils.llm_client - INFO - LLM客户端初始化完成，模型: qwen-plus
+2025-11-21 15:18:53,219 - utils.llm_client - INFO - 使用.env文件配置
+2025-11-21 15:18:57,599 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-21 15:18:57,606 - base_agent.simple_agent_manager - INFO - 解析意图成功: data_count
+2025-11-21 15:18:57,606 - base_agent.simple_agent_manager - INFO - 使用Text2SQL处理数据查询: 女客户一共多少人？
+2025-11-21 15:18:57,607 - text2sql_module.text2sql_processor - INFO - 处理查询 [cli_session_20251121_151848]: 女客户一共多少人？
+2025-11-21 15:18:59,704 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-21 15:18:59,706 - text2sql_module.text2sql_processor - INFO - 生成的SQL: SELECT COUNT(*) AS female_customer_count FROM customer_info WHERE GENDER = '2'
+2025-11-21 15:18:59,707 - text2sql_module.text2sql_processor - INFO - SQL执行成功，返回1行结果
+2025-11-21 15:19:00,024 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-21 15:19:00,026 - text2sql_module.text2sql_processor - INFO - 查询处理成功，返回1行结果
+2025-11-21 15:19:00,028 - __main__ - INFO - 女客户一共有26人。,查询成功完成，已显示解释结果
+2025-11-21 15:19:38,585 - base_agent.simple_agent_manager - INFO - 处理查询: 安徽省客户有哪些？
+2025-11-21 15:19:43,393 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-21 15:19:43,394 - base_agent.simple_agent_manager - INFO - 解析意图成功: data_retrieval
+2025-11-21 15:19:43,394 - base_agent.simple_agent_manager - INFO - 使用Text2SQL处理数据查询: 安徽省客户有哪些？
+2025-11-21 15:19:43,394 - text2sql_module.text2sql_processor - INFO - 处理查询 [cli_session_20251121_151848]: 安徽省客户有哪些？
+2025-11-21 15:19:45,781 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-21 15:19:45,782 - text2sql_module.text2sql_processor - INFO - 生成的SQL: SELECT customer_info.* FROM customer_info WHERE customer_info.ADDRESS LIKE '%安徽省%';
+2025-11-21 15:19:45,784 - text2sql_module.text2sql_processor - INFO - SQL执行成功，返回1行结果
+2025-11-21 15:19:46,143 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-21 15:19:46,145 - text2sql_module.text2sql_processor - INFO - 查询处理成功，返回1行结果
+2025-11-21 15:19:46,146 - __main__ - INFO - 安徽省的客户是：田建华。,查询成功完成，已显示解释结果
+2025-11-21 16:10:11,837 - logger_set - INFO - 日志系统初始化完成，将记录到myagent.log文件
+2025-11-21 16:10:11,837 - __main__ - INFO - 使用封装的日志系统初始化完成
+2025-11-21 16:10:11,838 - base_agent.simple_agent_manager - INFO - 创建新会话: cli_session_20251121_161011
+2025-11-21 16:11:02,877 - base_agent.simple_agent_manager - INFO - 处理查询: 哪些客户的风险等级是高的？
+2025-11-21 16:11:03,833 - utils.llm_client - INFO - LLM客户端初始化完成，模型: qwen-plus
+2025-11-21 16:11:03,834 - utils.llm_client - INFO - 使用.env文件配置
+2025-11-21 16:11:08,379 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-21 16:11:08,386 - base_agent.simple_agent_manager - INFO - 解析意图成功: data_retrieval
+2025-11-21 16:11:08,386 - base_agent.simple_agent_manager - INFO - 使用Text2SQL处理数据查询: 哪些客户的风险等级是高的？
+2025-11-21 16:11:08,387 - text2sql_module.text2sql_processor - INFO - 处理查询 [cli_session_20251121_161011]: 哪些客户的风险等级是高的？
+2025-11-21 16:11:11,540 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-21 16:11:11,547 - text2sql_module.text2sql_processor - INFO - 生成的SQL: SELECT customer_info.CUST_NO, customer_info.CUST_NAM, customer_info.RISK_LEVEL FROM customer_info WHERE customer_info.RISK_LEVEL = '03'
+2025-11-21 16:11:11,549 - text2sql_module.text2sql_processor - INFO - SQL执行成功，返回1行结果
+2025-11-21 16:11:12,991 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-21 16:11:12,994 - text2sql_module.text2sql_processor - INFO - 查询处理成功，返回1行结果
+2025-11-21 16:11:12,997 - __main__ - INFO - 根据查询结果，风险等级为高的客户有以下12位：
+
+1. 谢峰  
+2. 杨玉梅  
+3. 赵金凤  
+4. 黄婷婷  
+5. 田建华  
+6. 李艳  
+7. 安凤英  
+8. 冉亮  
+9. 魏斌  
+10. 柏云  
+11. 杨丽  
+12. 李楠,查询成功完成，已显示解释结果
