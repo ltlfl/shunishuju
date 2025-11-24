@@ -4,13 +4,10 @@
 """
 
 from .intent_parser import IntentParser, ParsedIntent, QueryType, QueryIntent
-from .code_generator import CodeGenerator
 
 __all__ = [
     'intent_parser',
-    'code_generator', 
     'ParsedIntent',
     'QueryType',
-    'QueryIntent',
-    'CodeGenerator'
+    'QueryIntent'
 ]

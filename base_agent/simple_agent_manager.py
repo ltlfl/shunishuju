@@ -98,6 +98,9 @@ class SessionManager:
 
 class AgentRegistry:
     """Agent注册中心 - 负责代理的注册和管理"""
+    """
+    把方法名作为key,把具体方法作为value,注册到agents,intent_handlers字典中
+    """
     
     def __init__(self):
         self.agents: Dict[str, Any] = {}
@@ -172,14 +175,12 @@ class SimpleAgentManager:
         try:
             from metdata_agent import asset_understanding, data_recommender
             from query_agent.intent_parser import IntentParser
-            from query_agent.code_generator import CodeGenerator
             from text2sql_module import text2sql_processor
             
             # 注册代理
             self.agent_registry.register_agent('metadata', 'understanding', asset_understanding)
             self.agent_registry.register_agent('metadata', 'recommender', data_recommender)
             self.agent_registry.register_agent('query', 'intent_parser', IntentParser())
-            self.agent_registry.register_agent('query', 'code_generator', CodeGenerator())
             self.agent_registry.register_agent('text2sql', 'processor', text2sql_processor)
             
             # 注册意图处理器
@@ -188,6 +189,8 @@ class SimpleAgentManager:
             self.agent_registry.register_intent_handler('table_info', self._handle_table_info)
             self.agent_registry.register_intent_handler('schema_query', self._handle_schema_query)
             self.agent_registry.register_intent_handler('data_validation', self._handle_conversation_query)
+            
+            self.agent_registry.register_intent_handler('data_ranking', self._handle_data_query_with_text2sql)
             self.agent_registry.register_intent_handler('data_count', self._handle_data_query_with_text2sql)
         except ImportError as e:
             logger.warning(f"代理导入失败: {e}")
@@ -221,6 +224,7 @@ class SimpleAgentManager:
     @BaseErrorHandler.handle_error
     def _parse_intent(self, query: str, session_id: str) -> Dict[str, Any]:
         """解析查询意图"""
+        # 从注册中心获取意图解析器 IntentParser()
         intent_parser = self.agent_registry.get_agent('query', 'intent_parser')
         if not intent_parser:
             return self.error_handler.create_error_response("意图解析器未注册", session_id)
@@ -252,14 +256,35 @@ class SimpleAgentManager:
         if not text2sql_processor:
             return self.error_handler.create_error_response("Text2SQL处理器未注册", session_id)
         
+        # 获取会话上下文
+        context = self.session_manager.get_context(session_id)
+        conversation_history = context.history if context else []
+        
         logger.info(f"使用Text2SQL处理数据查询: {query}")
-        result = text2sql_processor.process_query(query, session_id)
+        # 确保传递的历史记录只包含对话内容，不包含复杂的metadata结构
+        simplified_history = []
+        for item in conversation_history:
+            # 只提取对话的基本信息，确保格式清晰
+            simplified_item = {
+                'role': item['role'],
+                'content': item['content']
+            }
+            simplified_history.append(simplified_item)
+        
+        # 传递简化后的历史记录，确保模型能更好地理解上下文关联
+        result = text2sql_processor.process_query(query, session_id, entities, simplified_history)
         
         if result['success']:
+            # 保存当前查询和实体信息到上下文缓存
+            if context:
+                context.metadata_cache['last_query'] = query
+                context.metadata_cache['last_entities'] = entities
+                context.metadata_cache['last_result'] = result
+            
             # 记录助手回复
             self.session_manager.add_to_history(session_id, 'assistant', 
                                               result['explanation'],
-                                              {'sql': result['sql_query'], 'result_count': result['row_count']})
+                                              {'sql_query': result['sql_query'], 'execution_result': result.get('execution_result', {})})
             
             # 添加标准信息
             result.update({'agent': 'text2sql', 'intent': 'data_retrieval'})

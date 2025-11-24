@@ -47,28 +47,27 @@ class MultiAgentCLI:
     def display_help(self):
         """显示帮助信息"""
         help_text = """
-📖 帮助信息
+            📖 帮助信息
 
-🔍 查询示例：
-• "查询所有客户信息"
-• "统计订单数量"
-• "查找最近30天的销售数据"
-• "分析用户购买行为"
+            🔍 查询示例：
+            • "查询所有客户信息"
+            • "统计订单数量"
+            • "查找最近30天的销售数据"
+            • "查询辽宁省客户数量"
 
-🛠️ 命令：
-• help - 显示帮助信息
-• status - 查看系统状态
-• history - 查看对话历史
-• clear - 清空对话历史
-• tables - 查看所有数据表
-• table <表名> - 查看表结构
-• sql <查询> - 使用Text2SQL处理数据查询
-• quit/exit - 退出系统
+            🛠️ 命令：
+            • help - 显示帮助信息
+            • status - 查看系统状态
+            • history - 查看对话历史
+            • clear - 清空对话历史
+            • tables - 查看所有数据表
+            • table <表名> - 查看表结构
+            • quit/exit - 退出系统
 
-💡 提示：
-• 使用自然语言描述您的查询需求
-• 支持多轮对话，可以基于上下文提问
-• 系统会自动生成并执行SQL查询
+            💡 提示：
+            • 使用自然语言描述您的查询需求
+            • 支持多轮对话，可以基于上下文提问
+            • 系统会自动生成并执行SQL查询
         """
         print(help_text)
     
@@ -78,13 +77,13 @@ class MultiAgentCLI:
             status = agent_manager.get_agent_status()
             
             if status['success']:
-                print("\n📊 系统状态")
+                print("\n系统状态")
                 print("-" * 30)
-                print(f"🔧 管理器状态: {status['manager']['status']}")
-                print(f"👥 活跃会话数: {status['manager']['sessions']}")
-                print(f"💾 数据库连接: {'✅ 已连接' if status['database']['connected'] else '❌ 未连接'}")
+                print(f"管理器状态: {status['manager']['status']}")
+                print(f"活跃会话数: {status['manager']['sessions']}")
+                print(f"数据库连接: {'✅ 已连接' if status['database']['connected'] else '❌ 未连接'}")
                 
-                print("\n🤖 智能体状态:")
+                print("\n智能体状态:")
                 for category, agents in status['agents'].items():
                     print(f"  {category}:")
                     for agent_name, agent_status in agents.items():
@@ -102,7 +101,7 @@ class MultiAgentCLI:
             history = agent_manager.get_conversation_history(self.session_id)
             
             if history['success']:
-                print(f"\n📜 对话历史 (会话: {self.session_id})")
+                print(f"\n对话历史 (会话: {self.session_id})")
                 print("-" * 50)
                 
                 if not history['history']:
@@ -137,49 +136,11 @@ class MultiAgentCLI:
     
     def display_tables(self):
         """显示所有数据表"""
-        try:
-            from utils.database import db_manager
-            tables = db_manager.get_all_tables()
-            
-            print(f"\n📋 数据表列表 (共 {len(tables)} 个表)")
-            print("-" * 50)
-            
-            for i, table in enumerate(tables, 1):
-                print(f"{i:2d}. {table['TABLE_NAME']} ({table['TABLE_TYPE']})")
-            
-            print("-" * 50)
-            
-        except Exception as e:
-            print(f"❌ 获取表列表错误: {e}")
+      
     
     def display_table_info(self, table_name: str):
         """显示表结构信息"""
-        try:
-            from metdata_agent import asset_understanding
-            result = asset_understanding.analyze_table_structure(table_name)
-            
-            if result['success']:
-                print(f"\n📊 表结构: {table_name}")
-                print("-" * 50)
-                print(f"表名: {result['table_name']}")
-                print(f"表类型: {result['table_type']}")
-                print(f"字段数量: {len(result['fields'])}")
-                
-                print("\n字段信息:")
-                print(f"{'序号':<4} {'字段名':<20} {'类型':<15} {'是否为空':<8} {'说明'}")
-                print("-" * 70)
-                
-                for i, field in enumerate(result['fields'], 1):
-                    nullable = "是" if field['nullable'] else "否"
-                    comment = field.get('comment', '')[:20]
-                    print(f"{i:<4} {field['name']:<20} {field['type']:<15} {nullable:<8} {comment}")
-                
-                print("-" * 50)
-            else:
-                print(f"❌ 获取表信息失败: {result['error']}")
-                
-        except Exception as e:
-            print(f"❌ 表信息查询错误: {e}")
+        
     
     def process_text2sql_query(self, query: str):
         """处理Text2SQL查询"""
@@ -278,13 +239,13 @@ class MultiAgentCLI:
         
         # 显示意图类型
         intent_map = {
-            'data_query': '📊 数据查询',
-            'data_retrieval': '📊 数据查询',
-            'metadata_query': '🔍 元数据查询',
-            'table_info': '📋 表信息查询',
-            'schema_query': '🗂️ 模式查询',
-            'conversation': '💬 对话查询',
-            'general': '💬 通用查询'
+            'data_query': '数据查询',
+            'data_retrieval': ' 数据查询',
+            'metadata_query': ' 元数据查询',
+            'table_info': '表信息查询',
+            'schema_query': '模式查询',
+            'conversation': '对话查询',
+            'general': '通用查询'
         }
         
         intent_type = result.get('intent', 'unknown')
@@ -292,26 +253,25 @@ class MultiAgentCLI:
         
         # 显示回复消息（用于对话查询）
         if result.get('message'):
-            print(f"\n💬 回复:")
+            print(f"\n回复:")
             print(result['message'])
         
         # 显示解释（Text2SQL返回的解释）
         if result.get('explanation'):
-            print(f"\n💡 查询解释:")
-            print(result['explanation'])
+            print(f"\n查询解释:")
             # 仅记录简要信息，避免重复输出详细内容
             logger.info(f"{result['explanation']},查询成功完成，已显示解释结果")
         
         # 显示生成的SQL
         if result.get('generated_sql'):
-            print(f"\n📝 生成的SQL:")
+            print(f"\n生成的SQL:")
             print("```sql")
             print(result['generated_sql'])
             print("```")
         
         # 显示SQL解释
         if result.get('sql_explanation'):
-            print(f"\n💡 SQL解释:")
+            print(f"\n SQL解释:")
             print(result['sql_explanation'])
         
         # 显示执行结果
@@ -320,27 +280,27 @@ class MultiAgentCLI:
         
         # 显示替代方案
         if result.get('alternatives'):
-            print(f"\n🔄 替代方案:")
+            print(f"\n替代方案:")
             for i, alt in enumerate(result['alternatives'], 1):
                 print(f"{i}. {alt.get('description', '无描述')}")
                 print(f"   SQL: {alt.get('query', '无SQL')}")
         
         # 显示元数据查询结果
         if result.get('type') == 'table_analysis' and result.get('results'):
-            print(f"\n📊 表分析结果:")
+            print(f"\n表分析结果:")
             for table_result in result['results']:
                 print(f"• 表名: {table_result['table_name']}")
                 print(f"  字段数: {len(table_result['fields'])}")
         
         # 显示推荐结果
         if result.get('type') == 'recommendations' and result.get('recommendations'):
-            print(f"\n💡 推荐表:")
+            print(f"\n推荐表:")
             for rec in result['recommendations'][:10]:
                 print(f"• {rec}")
         
         # 显示建议
         if result.get('suggestions'):
-            print(f"\n💡 查询建议:")
+            print(f"\n查询建议:")
             for suggestion in result['suggestions']:
                 print(f"• {suggestion}")
         
@@ -357,7 +317,7 @@ class MultiAgentCLI:
                 data = execution['execution_result'].get('data', [])
             
             # 打印执行结果的详细信息用于调试
-            print(f"\n📈 查询结果 (共 {len(data)} 行):")
+            print(f"\n查询结果 (共 {len(data)} 行):")
             
             if data:
                 self._display_data_table(data)
@@ -421,14 +381,6 @@ class MultiAgentCLI:
         
         elif user_input.lower() == 'clear':
             self.clear_history()
-        
-        elif command == 'sql':
-            if len(args) < 1:
-                print("❌ 用法: sql <查询内容>")
-                return True
-            
-            query = ' '.join(args)
-            self.process_text2sql_query(query)
         
         elif command == 'tables':
             self.display_tables()

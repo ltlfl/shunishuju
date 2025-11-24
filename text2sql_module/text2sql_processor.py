@@ -9,7 +9,7 @@ from langchain_openai import ChatOpenAI
 from langchain_community.utilities import SQLDatabase
 from langchain_classic.chains import create_sql_query_chain
 from langchain_core.output_parsers import StrOutputParser
-from langchain_core.messages import HumanMessage, AIMessage
+from langchain_core.messages import HumanMessage, AIMessage, SystemMessage
 from langchain_core.prompts import PromptTemplate
 from prompt.prompts_manager import prompts_manager
 
@@ -20,7 +20,7 @@ logger = logging.getLogger(__name__)
 class Text2SQLProcessor:
     """Text2SQL处理器"""
     
-    def __init__(self, db_uri: Optional[str] = None, model_name: str = "qwen-turbo"):
+    def __init__(self, db_uri: Optional[str] = None, model_name: str = "qwen-plus"):
         """
         初始化Text2SQL处理器
         
@@ -105,36 +105,178 @@ class Text2SQLProcessor:
             
             self.explanation_chain = explanation_prompt | self.model | StrOutputParser()
             
+            # 初始化React思考提示词
+            self.react_prompt = """
+            你是一个专业的SQL优化专家，请对以下生成的SQL进行优化，重点关注货币换算逻辑。
+            
+            请使用正确的汇率进行货币换算：
+            - 1美元 = 7人民币
+            - 1欧元 = 7/0.9人民币
+            
+            请分析以下内容：
+            - 用户问题: {question}
+            - 数据库表结构: {table_info}
+            - 初步生成的SQL: {initial_sql}
+            
+            优化要求：
+            1. 保持原始SQL的基本结构和表选择不变
+            2. 修正货币换算逻辑，确保使用正确的汇率
+            3. 只优化必要的部分，不要引入额外的表连接或过滤条件
+            4. 确保SQL语法正确，可以直接执行
+            
+            请直接输出优化后的SQL语句，不要包含其他解释。
+            """
+            self.react_prompt_template = PromptTemplate(
+                template=self.react_prompt,
+                input_variables=["question", "table_info", "initial_sql"]
+            )
+            
             logger.info("SQL处理链初始化成功")
         except Exception as e:
             logger.error(f"SQL处理链初始化失败: {e}")
             raise
     
-    def process_query(self, question: str, session_id: str = 'default') -> Dict[str, Any]:
+    def _refine_sql_with_react(self, question: str, initial_sql: str) -> Dict[str, Any]:
+        """使用React思考方式优化和完善SQL语句"""
+        try:
+            # 获取数据库表信息
+            table_info_result = self.get_table_info()
+            if not table_info_result['success']:
+                return {
+                    'success': False,
+                    'error': f'获取表信息失败: {table_info_result["error"]}',
+                    'sql_query': initial_sql  # 返回原始SQL作为后备
+                }
+            
+            # 格式化表信息
+            table_info_str = ""
+            for table, info in table_info_result['detailed_info'].items():
+                if 'schema' in info:
+                    table_info_str += f"\n\n表 {table}:\n{info['schema']}"
+            
+            # 构建React思考提示
+            react_input = {
+                "question": question,
+                "table_info": table_info_str,
+                "initial_sql": initial_sql
+            }
+            
+            # 直接使用提示词模板生成提示内容，然后传递给模型
+            prompt_content = self.react_prompt_template.format(**react_input)
+            
+            # 调用模型生成优化的SQL
+            llm_response = self.model.invoke([HumanMessage(content=prompt_content)])
+            refined_sql = llm_response.content
+            
+            # 清理生成的SQL
+            cleaned_refined_sql = self._clean_sql_query(refined_sql)
+            
+            logger.info(f"优化后的SQL: {cleaned_refined_sql}")
+            
+            return {
+                'success': True,
+                'sql_query': cleaned_refined_sql
+            }
+            
+        except Exception as e:
+            logger.error(f"SQL优化失败: {e}")
+            return {
+                'success': False,
+                'error': f'SQL优化失败: {str(e)}',
+                'sql_query': initial_sql  # 返回原始SQL作为后备
+            }
+    
+    def process_query(self, question: str, session_id: str = 'default', entities: Dict[str, Any] = None, conversation_history: List[Dict] = None) -> Dict[str, Any]:
         """
         处理自然语言查询
         
         Args:
             question: 用户的问题
             session_id: 会话ID
+            entities: 解析出的实体信息，包含排序等结构化数据
+            conversation_history: 完整的会话历史记录
             
         Returns:
             处理结果字典
         """
         try:
             logger.info(f"处理查询 [{session_id}]: {question}")
-            
+
+            # 大模型处理历史对话
+            history_text = ""
+            if conversation_history:
+                history_text = "\n".join([f"{item['role']}: {item['content']}" for item in conversation_history])
+                
+                prompt_text = prompts_manager.put_history_to_question()
+                # 构建完整的提示信息
+                full_prompt = f"{prompt_text}\n\n{history_text}\n\n当前问题: {question}\n请根据对话历史重写当前问题，确保包含所有必要的上下文信息。"
+                llm_response = self.model.invoke([HumanMessage(content=full_prompt)])
+                question = llm_response.content
+                print(f"大模型改写后的问题: {question}")
+            else:
+                # 即使没有历史记录，也打印当前问题
+                print(f"当前问题: {question}")
             # 第一步：生成SQL查询
-            sql_result = self._generate_sql(question)
+            # 构建增强查询，包含所有上下文信息
+            enhanced_question = question
+            
+            # 1. 如果有entities信息，添加结构化信息
+            if entities and 'order_by' in entities and entities['order_by']:
+                enhanced_question = f"{enhanced_question} 请按{entities['order_by']}排序"
+            
+            # 2. 如果有会话历史，将其作为上下文信息传递给大模型
+            if conversation_history:
+                # 只提取用户的历史记录，并取最近3条
+                user_history = [item for item in conversation_history if item['role'] == 'user'][-3:]
+                if user_history:
+                    # 构建上下文提示词，让大模型判断历史问题与当前问题的相关性
+                    history_text = "\n".join([f"历史问题 {i+1}: {item['content']}" for i, item in enumerate(user_history)])
+                    enhanced_question = f"""
+                        上下文信息：
+                        {history_text}
+                        
+                        当前问题：{enhanced_question}
+                    """
+                    logger.info(f"将用户历史记录作为上下文提示词传递给大模型: {enhanced_question[:100]}...")
+            
+            # 生成初始SQL查询
+            sql_result = self._generate_sql(enhanced_question)
             if not sql_result['success']:
                 return sql_result
             
-            sql_query = sql_result['sql_query']
+            initial_sql = sql_result['sql_query']
             
-            # 第二步：执行SQL查询
+            # 验证初始生成的SQL
+            validation_result = self._validate_sql(initial_sql)
+            if not validation_result['valid']:
+                logger.warning(f"初始SQL验证失败: {validation_result['error']}")
+                return {
+                    'success': False,
+                    'error': f'生成的SQL不符合安全规范: {validation_result["error"]}',
+                    'session_id': session_id,
+                    'initial_sql': initial_sql
+                }
+            
+            # 第二步：使用React思考方式优化SQL
+            refined_result = self._refine_sql_with_react(question, initial_sql)
+            sql_query = refined_result['sql_query']  # 使用优化后的SQL，如果优化失败则使用原始SQL
+            
+            # 验证优化后的SQL
+            validation_result = self._validate_sql(sql_query)
+            if not validation_result['valid']:
+                logger.warning(f"优化后SQL验证失败: {validation_result['error']}")
+                return {
+                    'success': False,
+                    'error': f'优化后的SQL不符合安全规范: {validation_result["error"]}',
+                    'session_id': session_id,
+                    'initial_sql': initial_sql,
+                    'sql_query': sql_query
+                }
+            
+            # 第三步：执行SQL查询
             execution_result = self._execute_sql(sql_query)
             
-            # 第三步：生成自然语言解释 - 包含原始结果供模型处理复杂格式
+            # 第四步：生成自然语言解释 - 包含原始结果供模型处理复杂格式
             # 确保将原始结果传递给大模型，让大模型处理复杂的格式问题
             explanation_result = self._generate_explanation(
                 question, sql_query, execution_result
@@ -144,6 +286,7 @@ class Text2SQLProcessor:
             response = {
                 'success': True,
                 'question': question,
+                'initial_sql': initial_sql,  # 添加初始SQL以便调试
                 'sql_query': sql_query,
                 'execution_result': execution_result,
                 'explanation': explanation_result.get('explanation', ''),
@@ -220,7 +363,10 @@ class Text2SQLProcessor:
     def _generate_sql(self, question: str) -> Dict[str, Any]:
         """生成SQL查询"""
         try:
-            sql_query = self.query_chain.invoke({"question": question})
+            # 注意：尽管prompt模板中使用{input}，但LangChain的create_sql_query_chain内部仍然需要'question'参数
+            # table_info会由create_sql_query_chain自动从db对象获取
+            # top_k可以设置一个合理的默认值，或者使用None表示不限制
+            sql_query = self.query_chain.invoke({"question": question, "top_k": None})
             cleaned_sql = self._clean_sql_query(sql_query)
             
             logger.info(f"生成的SQL: {cleaned_sql}")
@@ -317,18 +463,20 @@ class Text2SQLProcessor:
         try:
             row_count = execution_result.get('row_count', 0)
             raw_result_str = str(execution_result.get('raw_result', ''))
+            data = execution_result.get('data', [])
             
             # 当数据为空时，直接返回原始结果信息供大模型处理
-            # 这样可以确保复杂的嵌套格式结果也能被大模型正确解析
             if row_count == 0:
                 return f"查询结果为空。原始结果: {raw_result_str}"
             else:
-                # 提示大模型原始结果内容，让大模型处理复杂格式
-                return f"查询返回{row_count}行数据。请根据原始查询结果进行分析和提取：{raw_result_str}"
+                # 更明确地指示大模型显示所有符合条件的记录
+                # 直接使用data字段中的结构化数据，确保大模型能访问到所有行
+                formatted_data = "\n".join([str(row) for row in data])
+                return f"【重要提示】请显示所有符合条件的记录，不要遗漏任何数据！\n查询返回{row_count}行数据，请完整列出每一行的信息：\n{formatted_data}\n\n原始结果: {raw_result_str}"
                         
         except Exception as e:
             logger.error(f"结果格式化失败: {e}")
-            return f"查询结果格式化失败，请直接分析原始结果：{str(execution_result.get('raw_result', ''))}"
+            return f"查询结果格式化失败，请直接分析原始结果，并确保显示所有符合条件的记录：{str(execution_result.get('raw_result', ''))}"
     
     def get_table_info(self) -> Dict[str, Any]:
         """获取数据库表信息"""
@@ -362,7 +510,7 @@ class Text2SQLProcessor:
             }
     
     def validate_sql(self, sql_query: str) -> Dict[str, Any]:
-        """验证SQL查询语法"""
+        """验证SQL查询语法（基础验证）"""
         try:
             # 尝试解释SQL查询（不执行）
             # 这里可以使用SQL解析器，简化处理只做基本检查
@@ -393,6 +541,63 @@ class Text2SQLProcessor:
                 'valid': False,
                 'error': f'SQL验证失败: {str(e)}'
             }
+            
+    def _validate_sql(self, sql: str) -> Dict[str, Any]:
+        """
+        使用LLM进行SQL验证（基于prompts_manager中的sql_validation提示词）
+        
+        Args:
+            sql: 待验证的SQL语句
+            
+        Returns:
+            验证结果
+        """
+        try:
+            # 先进行基础验证
+            basic_validation = self.validate_sql(sql)
+            if not basic_validation['valid']:
+                return basic_validation
+            
+            # 获取SQL验证提示词
+            try:
+                validation_prompt = prompts_manager.get_prompt('sql_validation')
+            except:
+                # 如果获取不到提示词，则使用默认提示词
+                validation_prompt = """
+                请严格按照以下要求验证SQL查询：
+                1. 必须只返回JSON格式的结果，不要添加任何额外说明文字
+                2. JSON格式为: {"valid": true/false, "error": "错误信息或null"}
+                3. 验证规则：
+                   - 确保SQL是只读查询（SELECT、SHOW、DESCRIBE）
+                   - 确保不包含危险操作（如删除、修改表结构等）
+                   - 检查SQL注入风险
+                   - 验证SQL语法是否正确
+                """
+            
+            # 构建验证请求，增强指令确保返回标准JSON
+            validation_input = f"{validation_prompt}\n\n待验证SQL: {sql}\n\n请严格按照上述要求，仅返回JSON格式结果，不要添加任何其他文字："
+            
+            from langchain_core.messages import HumanMessage
+            response = self.model.invoke([HumanMessage(content=validation_input)])
+            
+            # 解析验证结果
+            import json
+            try:
+                validation_result = json.loads(response.content)
+                # 确保结果包含必需的键
+                if 'valid' not in validation_result:
+                    logger.info("LLM验证结果格式不完整，使用基础验证结果")
+                    return basic_validation
+                return validation_result
+            except json.JSONDecodeError as e:
+                # 如果解析失败，记录详细信息但不要用warning级别
+                logger.info(f"LLM验证结果非JSON格式，使用基础验证结果（错误：{str(e)}）")
+                return basic_validation
+                
+        except Exception as e:
+            logger.error(f"SQL验证过程出错: {e}")
+            # 出错时返回基础验证结果
+            return self.validate_sql(sql)
 
 # 创建全局Text2SQL处理器实例
 text2sql_processor = Text2SQLProcessor()

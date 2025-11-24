@@ -362,3 +362,1374 @@
 10. 柏云  
 11. 杨丽  
 12. 李楠,查询成功完成，已显示解释结果
+2025-11-21 16:20:25,852 - logger_set - INFO - 日志系统初始化完成，将记录到myagent.log文件
+2025-11-21 16:20:25,852 - __main__ - INFO - 使用封装的日志系统初始化完成
+2025-11-21 16:20:25,852 - base_agent.simple_agent_manager - INFO - 创建新会话: cli_session_20251121_162025
+2025-11-21 16:21:05,019 - base_agent.simple_agent_manager - INFO - 处理查询: 你知道客户中是辽宁省且是女客户的有哪些吗
+2025-11-21 16:21:06,178 - utils.llm_client - INFO - LLM客户端初始化完成，模型: qwen-plus
+2025-11-21 16:21:06,178 - utils.llm_client - INFO - 使用.env文件配置
+2025-11-21 16:21:10,393 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-21 16:21:10,399 - base_agent.simple_agent_manager - INFO - 解析意图成功: data_retrieval
+2025-11-21 16:21:10,400 - base_agent.simple_agent_manager - INFO - 使用Text2SQL处理数据查询: 你知道客户中是辽宁省且是女客户的有哪些吗
+2025-11-21 16:21:10,400 - text2sql_module.text2sql_processor - INFO - 处理查询 [cli_session_20251121_162025]: 你知道客户中是辽宁省且是女客户的有哪些吗
+2025-11-21 16:21:13,005 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-21 16:21:13,007 - text2sql_module.text2sql_processor - INFO - 生成的SQL: SELECT customer_info.* FROM customer_info WHERE customer_info.ADDRESS LIKE '%辽宁省%' AND customer_info.GENDER = '2'
+2025-11-21 16:21:13,009 - text2sql_module.text2sql_processor - INFO - SQL执行成功，返回1行结果
+2025-11-21 16:21:15,298 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-21 16:21:15,301 - text2sql_module.text2sql_processor - INFO - 查询处理成功，返回1行结果
+2025-11-21 16:21:15,304 - __main__ - INFO - 根据查询结果，辽宁省且是女性的客户有以下三位：
+
+1. 客户编号：C1126124671950375198，姓名：李林，地址：辽宁省坤市龙潭杨路s座 999727  
+2. 客户编号：C3657268042843766758，姓名：陈辉，地址：辽宁省琳市涪城张街e座 567065  
+3. 客户编号：C4693497617381082320，姓名：吴婷，地址：辽宁省银川市金平长沙街X座 679979,查询成功完成，已显示解释结果
+2025-11-21 17:01:15,252 - base_agent.simple_agent_manager - INFO - 处理查询: 哪些客户是浙江省的
+2025-11-21 17:01:21,066 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-21 17:01:21,068 - base_agent.simple_agent_manager - INFO - 解析意图成功: data_retrieval
+2025-11-21 17:01:21,069 - base_agent.simple_agent_manager - INFO - 使用Text2SQL处理数据查询: 哪些客户是浙江省的
+2025-11-21 17:01:21,069 - text2sql_module.text2sql_processor - INFO - 处理查询 [cli_session_20251121_162025]: 哪些客户是浙江省的
+2025-11-21 17:01:24,011 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-21 17:01:24,012 - text2sql_module.text2sql_processor - INFO - 生成的SQL: SELECT customer_info.* FROM customer_info WHERE customer_info.ADDRESS LIKE '%浙江省%';
+2025-11-21 17:01:24,014 - text2sql_module.text2sql_processor - INFO - SQL执行成功，返回1行结果
+2025-11-21 17:01:25,214 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-21 17:01:25,215 - text2sql_module.text2sql_processor - INFO - 查询处理成功，返回1行结果
+2025-11-21 17:01:25,216 - __main__ - INFO - 根据查询结果，浙江省的客户有：
+
+1. 客户编号：C8821725552828636911，姓名：李楠  
+2. 客户编号：C9682950886749549296，姓名：牛建军,查询成功完成，已显示解释结果
+2025-11-21 17:04:13,809 - base_agent.simple_agent_manager - INFO - 处理查询: print("❌ 用法: sql <查询内容>")
+2025-11-21 17:04:27,307 - logger_set - INFO - 日志系统初始化完成，将记录到myagent.log文件
+2025-11-21 17:04:27,307 - __main__ - INFO - 使用封装的日志系统初始化完成
+2025-11-21 17:04:27,307 - base_agent.simple_agent_manager - INFO - 创建新会话: cli_session_20251121_170427
+2025-11-21 17:13:15,613 - logger_set - INFO - 日志系统初始化完成，将记录到myagent.log文件
+2025-11-21 17:13:15,614 - __main__ - INFO - 使用封装的日志系统初始化完成
+2025-11-21 17:13:15,614 - base_agent.simple_agent_manager - INFO - 创建新会话: cli_session_20251121_171315
+2025-11-21 17:13:59,079 - base_agent.simple_agent_manager - INFO - 处理查询: 高风险客户比低风险客户多还是少
+2025-11-21 17:14:00,080 - utils.llm_client - INFO - LLM客户端初始化完成，模型: qwen-plus
+2025-11-21 17:14:00,081 - utils.llm_client - INFO - 使用.env文件配置
+2025-11-21 17:14:04,966 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-21 17:14:04,973 - base_agent.simple_agent_manager - INFO - 解析意图成功: data_comparison
+2025-11-21 17:15:02,684 - base_agent.simple_agent_manager - INFO - 处理查询: 高风险客户有多少人？
+2025-11-21 17:15:09,525 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-21 17:15:09,529 - base_agent.simple_agent_manager - INFO - 解析意图成功: data_count
+2025-11-21 17:15:09,530 - base_agent.simple_agent_manager - INFO - 使用Text2SQL处理数据查询: 高风险客户有多少人？
+2025-11-21 17:15:09,531 - text2sql_module.text2sql_processor - INFO - 处理查询 [cli_session_20251121_171315]: 高风险客户有多少人？
+2025-11-21 17:15:11,989 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-21 17:15:11,991 - text2sql_module.text2sql_processor - INFO - 生成的SQL: SELECT COUNT(*) AS high_risk_customer_count FROM customer_info WHERE RISK_LEVEL = '03'
+2025-11-21 17:15:11,992 - text2sql_module.text2sql_processor - INFO - SQL执行成功，返回1行结果
+2025-11-21 17:15:12,357 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-21 17:15:12,358 - text2sql_module.text2sql_processor - INFO - 查询处理成功，返回1行结果
+2025-11-21 17:15:12,360 - __main__ - INFO - 高风险客户共有12人。,查询成功完成，已显示解释结果
+2025-11-24 08:41:32,459 - logger_set - INFO - 日志系统初始化完成，将记录到myagent.log文件
+2025-11-24 08:41:32,463 - __main__ - INFO - 使用封装的日志系统初始化完成
+2025-11-24 08:41:32,463 - base_agent.simple_agent_manager - INFO - 创建新会话: cli_session_20251124_084132
+2025-11-24 08:45:11,560 - logger_set - INFO - 日志系统初始化完成，将记录到myagent.log文件
+2025-11-24 08:45:11,561 - __main__ - INFO - 使用封装的日志系统初始化完成
+2025-11-24 08:45:11,561 - base_agent.simple_agent_manager - INFO - 创建新会话: cli_session_20251124_084511
+2025-11-24 08:48:32,021 - base_agent.simple_agent_manager - INFO - 处理查询: 本月应还贷款超过5000元的有哪些客户？列举出来
+2025-11-24 08:48:32,317 - utils.llm_client - INFO - LLM客户端初始化完成，模型: qwen-plus
+2025-11-24 08:48:32,318 - utils.llm_client - INFO - 使用.env文件配置
+2025-11-24 08:48:37,780 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 08:48:37,788 - base_agent.simple_agent_manager - INFO - 解析意图成功: data_retrieval
+2025-11-24 08:48:37,788 - base_agent.simple_agent_manager - INFO - 使用Text2SQL处理数据查询: 本月应还贷款超过5000元的有哪些客户？列举出来
+2025-11-24 08:48:37,788 - text2sql_module.text2sql_processor - INFO - 处理查询 [cli_session_20251124_084511]: 本月应还贷款超过5000元的有哪些客户？列举出来
+2025-11-24 08:48:41,996 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 08:48:42,004 - text2sql_module.text2sql_processor - INFO - 生成的SQL: SELECT DISTINCT customer_info.CUST_NO, customer_info.CUST_NAM FROM customer_info INNER JOIN loan_business ON customer_info.CUST_NO = loan_business.CUST_NO WHERE loan_business.MTH_DUE_AMT > 5000
+2025-11-24 08:48:42,014 - text2sql_module.text2sql_processor - INFO - SQL执行成功，返回1行结果
+2025-11-24 08:48:45,140 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 08:48:45,144 - text2sql_module.text2sql_processor - INFO - 查询处理成功，返回1行结果
+2025-11-24 08:48:45,149 - __main__ - INFO - 本月应还贷款超过5000元的客户有以下几位：
+
+1. 陈丽丽（C1896179073998708285）  
+2. 郑博（C3252323796025610208）  
+3. 邵春梅（C1740778069171352050）  
+4. 杨淑华（C8469233472095616891）  
+5. 秦飞（C7867621057104736837）  
+6. 黄瑞（C2834631103129155783）  
+7. 钟林（C1483295667183099926）,查询成功完成，已显示解释结果
+2025-11-24 08:49:46,315 - logger_set - INFO - 日志系统初始化完成，将记录到myagent.log文件
+2025-11-24 08:49:46,315 - __main__ - INFO - 使用封装的日志系统初始化完成
+2025-11-24 08:49:46,316 - base_agent.simple_agent_manager - INFO - 创建新会话: cli_session_20251124_084946
+2025-11-24 08:50:41,761 - base_agent.simple_agent_manager - INFO - 处理查询: 秦飞买的还款方式是什么样的？
+2025-11-24 08:50:42,062 - utils.llm_client - INFO - LLM客户端初始化完成，模型: qwen-plus
+2025-11-24 08:50:42,062 - utils.llm_client - INFO - 使用.env文件配置
+2025-11-24 08:50:45,773 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 08:50:45,780 - base_agent.simple_agent_manager - INFO - 解析意图成功: data_retrieval
+2025-11-24 08:50:45,780 - base_agent.simple_agent_manager - INFO - 使用Text2SQL处理数据查询: 秦飞买的还款方式是什么样的？
+2025-11-24 08:50:45,780 - text2sql_module.text2sql_processor - INFO - 处理查询 [cli_session_20251124_084946]: 秦飞买的还款方式是什么样的？
+2025-11-24 08:50:49,132 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 08:50:49,139 - text2sql_module.text2sql_processor - INFO - 生成的SQL: SELECT loan_business.REPAY_MODE FROM customer_info INNER JOIN loan_business ON customer_info.CUST_NO = loan_business.CUST_NO WHERE customer_info.CUST_NAM = '秦飞';
+2025-11-24 08:50:49,143 - text2sql_module.text2sql_processor - INFO - SQL执行成功，返回1行结果
+2025-11-24 08:50:49,579 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 08:50:49,584 - text2sql_module.text2sql_processor - INFO - 查询处理成功，返回1行结果
+2025-11-24 08:50:49,589 - __main__ - INFO - 秦飞的还款方式为“002”。,查询成功完成，已显示解释结果
+2025-11-24 09:34:03,196 - logger_set - INFO - 日志系统初始化完成，将记录到myagent.log文件
+2025-11-24 09:34:03,197 - __main__ - INFO - 使用封装的日志系统初始化完成
+2025-11-24 09:34:03,197 - base_agent.simple_agent_manager - INFO - 创建新会话: cli_session_20251124_093403
+2025-11-24 09:35:19,651 - base_agent.simple_agent_manager - INFO - 处理查询: 哪些人购买了产品风险等级为1的产品，请给出这些人的详细信息
+2025-11-24 09:35:19,953 - utils.llm_client - INFO - LLM客户端初始化完成，模型: qwen-plus
+2025-11-24 09:35:19,953 - utils.llm_client - INFO - 使用.env文件配置
+2025-11-24 09:35:24,522 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 09:35:24,549 - base_agent.simple_agent_manager - INFO - 解析意图成功: data_retrieval
+2025-11-24 09:35:24,550 - base_agent.simple_agent_manager - INFO - 使用Text2SQL处理数据查询: 哪些人购买了产品风险等级为1的产品，请给出这些人的详细信息
+2025-11-24 09:35:24,550 - text2sql_module.text2sql_processor - INFO - 处理查询 [cli_session_20251124_093403]: 哪些人购买了产品风险等级为1的产品，请给出这些人的详细信息
+2025-11-24 09:35:29,739 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 09:35:29,742 - text2sql_module.text2sql_processor - INFO - 生成的SQL: SELECT customer_info.* FROM customer_info INNER JOIN deposit_business ON customer_info.CUST_NO = deposit_business.CUST_NO INNER JOIN product_info ON deposit_business.PROD_CD = product_info.PROD_CD WHERE product_info.PROD_RISK = '01' UNION SELECT customer_info.* FROM customer_info INNER JOIN loan_business ON customer_info.CUST_NO = loan_business.CUST_NO INNER JOIN product_info ON loan_business.PROD_CD = product_info.PROD_CD WHERE product_info.PROD_RISK = '01';
+2025-11-24 09:35:29,753 - text2sql_module.text2sql_processor - INFO - SQL执行成功，返回1行结果
+2025-11-24 09:35:49,994 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 09:35:49,996 - text2sql_module.text2sql_processor - INFO - 查询处理成功，返回1行结果
+2025-11-24 09:35:49,997 - __main__ - INFO - 根据查询结果，购买了产品风险等级为1（'01'）的产品的人员有以下详细信息：
+
+1. **柏云**  
+   - 客户编号：C7237985331601353879  
+   - 身份证号：620724********7543  
+   - 出生日期：1995年10月11日  
+   - 电话号码：17*****7242  
+   - 地址：河北省深圳市吉区佛山路h座 200471  
+
+2. **陈辉**  
+   - 客户编号：C3657268042843766758  
+   - 身份证号：410526********7984  
+   - 出生日期：1976年6月12日  
+   - 电话号码：19*****9443  
+   - 地址：辽宁省琳市涪城张街e座 567065  
+
+3. **吴冬梅**  
+   - 客户编号：C1540816135395114740  
+   - 身份证号：620401********872X  
+   - 出生日期：1982年5月7日  
+   - 电话号码：17*****5861  
+   - 地址：重庆市辽阳市锡山呼和浩特街e座 136193  
+
+4. **杨丽**  
+   - 客户编号：C8616057403817185103  
+   - 身份证号：340302********6502  
+   - 出生日期：1992年9月15日  
+   - 电话号码：18*****6325  
+   - 地址：台湾省齐齐哈尔县怀柔罗街p座 878377  
+
+5. **孙凤英**  
+   - 客户编号：C6090539671807248618  
+   - 身份证号：530400********605X  
+   - 出生日期：2001年3月23日  
+   - 电话号码：13*****8749  
+   - 地址：云南省汕尾市城北潜江街a座 662174  
+
+6. **陈利**  
+   - 客户编号：C6053828718333823701  
+   - 身份证号：620501********7387  
+   - 出生日期：1991年12月27日  
+   - 电话号码：17*****3780  
+   - 地址：河南省俊市白云武汉街p座 491769  
+
+7. **匡想**  
+   - 客户编号：C6437979364979271427  
+   - 身份证号：320581********8241  
+   - 出生日期：1977年6月8日  
+   - 电话号码：17*****1893  
+   - 地址：江苏省旭市城东徐街q座 111671  
+
+8. **李林**  
+   - 客户编号：C1126124671950375198  
+   - 身份证号：152500********4677  
+   - 出生日期：1991年12月15日  
+   - 电话号码：18*****4993  
+   - 地址：辽宁省坤市龙潭杨路s座 999727  
+
+9. **徐桂香**  
+   - 客户编号：C1024679213467600282  
+   - 身份证号：130603********1348  
+   - 出生日期：2002年9月10日  
+   - 电话号码：17*****4241  
+   - 地址：吉林省长沙县沙市成都路C座 974648  
+
+10. **黄成**  
+    - 客户编号：C6382141273297107061  
+    - 身份证号：430426********2698  
+    - 出生日期：1978年1月18日  
+    - 电话号码：18*****7304  
+    - 地址：新疆维吾尔自治区磊市丰都李路D座 548281  
+
+11. **冉亮**  
+    - 客户编号：C7118680932951494750  
+    - 身份证号：150929********9359  
+    - 出生日期：1982年10月25日  
+    - 电话号码：18*****5325  
+    - 地址：湖南省西宁县上街北镇街k座 286801  
+
+12. **杨浩**  
+    - 客户编号：C3506129550120306036  
+    - 身份证号：211381********1661  
+    - 出生日期：1987年2月23日  
+    - 电话号码：13*****9890  
+    - 地址：甘肃省杭州县高明马路W座 868893  
+
+13. **左婷**  
+    - 客户编号：C7120741351818422971  
+    - 身份证号：530422********4869  
+    - 出生日期：1997年10月13日  
+    - 电话号码：18*****6381  
+    - 地址：澳门特别行政区嘉禾县秀英张街X座 533221  
+
+14. **杨淑华**  
+    - 客户编号：C8469233472095616891  
+    - 身份证号：211381********1823  
+    - 出生日期：1977年3月21日  
+    - 电话号码：17*****5059  
+    - 地址：青海省淮安县城东金街e座 318644  
+
+15. **吴婷**  
+    - 客户编号：C4693497617381082320  
+    - 身份证号：360423********1886  
+    - 出生日期：1982年6月26日  
+    - 电话号码：15*****6724  
+    - 地址：辽宁省银川市金平长沙街X座 679979  
+
+16. **赵金凤**  
+    - 客户编号：C2483347477109433712  
+    - 身份证号：513426********5454  
+    - 出生日期：1979年10月31日  
+    - 电话号码：15*****7622  
+    - 地址：新疆维吾尔自治区鹏市合川韩街r座 447710  
+
+以上是所有购买了产品风险等级为1的客户信息。,查询成功完成，已显示解释结果
+2025-11-24 10:03:13,813 - base_agent.simple_agent_manager - INFO - 处理查询: 按逾期天数对客户姓名进行排序
+2025-11-24 10:03:19,400 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 10:03:19,401 - base_agent.simple_agent_manager - INFO - 解析意图成功: data_ranking
+2025-11-24 10:08:57,123 - base_agent.simple_agent_manager - INFO - 处理查询: 按客户年龄对客户进行排序
+2025-11-24 10:09:02,314 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 10:09:02,315 - base_agent.simple_agent_manager - INFO - 解析意图成功: data_ranking
+2025-11-24 10:28:59,511 - logger_set - INFO - 日志系统初始化完成，将记录到myagent.log文件
+2025-11-24 10:28:59,511 - __main__ - INFO - 使用封装的日志系统初始化完成
+2025-11-24 10:28:59,512 - base_agent.simple_agent_manager - INFO - 创建新会话: cli_session_20251124_102859
+2025-11-24 10:29:03,244 - base_agent.simple_agent_manager - INFO - 处理查询: 按逾期天数对客户姓名进行排序
+2025-11-24 10:29:03,537 - utils.llm_client - INFO - LLM客户端初始化完成，模型: qwen-plus
+2025-11-24 10:29:03,537 - utils.llm_client - INFO - 使用.env文件配置
+2025-11-24 10:29:09,161 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 10:29:09,187 - base_agent.simple_agent_manager - INFO - 解析意图成功: data_ranking
+2025-11-24 10:29:09,188 - base_agent.simple_agent_manager - INFO - 使用Text2SQL处理数据查询: 按逾期天数对客户姓名进行排序
+2025-11-24 10:29:09,189 - text2sql_module.text2sql_processor - INFO - 处理查询 [cli_session_20251124_102859]: 按逾期天数对客户姓名进行排序
+2025-11-24 10:29:13,923 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 10:29:13,925 - text2sql_module.text2sql_processor - INFO - 生成的SQL: SELECT customer_info.CUST_NAM, loan_business.OVERDUE_DAYS FROM customer_info INNER JOIN loan_business ON customer_info.CUST_NO = loan_business.CUST_NO ORDER BY loan_business.OVERDUE_DAYS ASC
+2025-11-24 10:29:13,928 - text2sql_module.text2sql_processor - INFO - SQL执行成功，返回1行结果
+2025-11-24 10:29:17,758 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 10:29:17,760 - text2sql_module.text2sql_processor - INFO - 查询处理成功，返回1行结果
+2025-11-24 10:29:17,760 - __main__ - INFO - 根据查询结果，按逾期天数对客户姓名进行排序后，结果显示所有客户的逾期天数均为0或以上。以下是按逾期天数升序排列的客户姓名列表：
+
+- 郑博 (0)
+- 钟林 (0)
+- 冉亮 (0)
+- 龚欢 (0)
+- 杨淑华 (0)
+- 吴冬梅 (0)
+- 秦飞 (0)
+- 魏斌 (0)
+- 黄瑞 (0)
+- 钟林 (0)
+- 吴秀云 (0)
+- 李红梅 (0)
+- 刘旭 (0)
+- 吴冬梅 (0)
+- 郑博 (0)
+- 王雪梅 (3)
+- 郑博 (3)
+- 王雪梅 (66)
+- 杨淑华 (66)
+- 田建华 (82)
+- 杜秀珍 (85)
+- 黄瑞 (90)
+- 黄成 (93)
+- 邵春梅 (95)
+- 韩晶 (113)
+- 王雪梅 (116)
+- 陈丽丽 (143)
+- 龚欢 (150)
+- 徐桂香 (162)
+- 赵金凤 (163),查询成功完成，已显示解释结果
+2025-11-24 10:33:30,643 - base_agent.simple_agent_manager - INFO - 处理查询: 请你对客户的年龄进行排序，从小到大排序
+2025-11-24 10:33:34,993 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 10:33:34,994 - base_agent.simple_agent_manager - INFO - 解析意图成功: data_ranking
+2025-11-24 10:33:34,994 - base_agent.simple_agent_manager - INFO - 使用Text2SQL处理数据查询: 请你对客户的年龄进行排序，从小到大排序
+2025-11-24 10:33:34,994 - text2sql_module.text2sql_processor - INFO - 处理查询 [cli_session_20251124_102859]: 请你对客户的年龄进行排序，从小到大排序
+2025-11-24 10:33:38,139 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 10:33:38,144 - text2sql_module.text2sql_processor - INFO - 生成的SQL: SELECT customer_info.CUST_NO, customer_info.CUST_NAM, TIMESTAMPDIFF(YEAR, STR_TO_DATE(customer_info.BIRTH_DT, '%Y%m%d'), CURDATE()) AS 年龄 FROM customer_info ORDER BY 年龄 ASC
+2025-11-24 10:33:38,158 - text2sql_module.text2sql_processor - INFO - SQL执行成功，返回1行结果
+2025-11-24 10:33:44,932 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 10:33:44,934 - text2sql_module.text2sql_processor - INFO - 查询处理成功，返回1行结果
+2025-11-24 10:33:44,934 - __main__ - INFO - 根据查询结果，客户的年龄已按从小到大的顺序排序。以下是按年龄升序排列的客户信息：
+
+1. 成文，年龄：18  
+2. 韩晶，年龄：20  
+3. 黄瑞，年龄：20  
+4. 王雪梅，年龄：20  
+5. 吴秀云，年龄：21  
+6. 徐桂香，年龄：23  
+7. 龚欢，年龄：23  
+8. 黄婷婷，年龄：24  
+9. 孙凤英，年龄：24  
+10. 刘旭，年龄：26  
+11. 邵春梅，年龄：28  
+12. 左婷，年龄：28  
+13. 马莉，年龄：29  
+14. 秦飞，年龄：30  
+15. 陈丽丽，年龄：30  
+16. 柏云，年龄：30  
+17. 杜秀珍，年龄：30  
+18. 李艳，年龄：31  
+19. 张强，年龄：31  
+20. 李林，年龄：33  
+21. 钟林，年龄：33  
+22. 杨丽，年龄：33  
+23. 陈利，年龄：33  
+24. 牛建军，年龄：34  
+25. 田建华，年龄：37  
+26. 杨浩，年龄：38  
+27. 闭倩，年龄：41  
+28. 李红梅，年龄：41  
+29. 安凤英，年龄：41  
+30. 吴明，年龄：42  
+31. 魏斌，年龄：42  
+32. 吴婷，年龄：43  
+33. 侯宁，年龄：43  
+34. 邓玲，年龄：43  
+35. 冉亮，年龄：43  
+36. 吴冬梅，年龄：43  
+37. 李楠，年龄：43  
+38. 郑博，年龄：44  
+39. 谢峰，年龄：45  
+40. 席杨，年龄：45  
+41. 钟丽，年龄：45  
+42. 赵金凤，年龄：46  
+43. 张海燕，年龄：46  
+44. 黄成，年龄：47  
+45. 刘雪，年龄：47  
+46. 匡想，年龄：48  
+47. 杨淑华，年龄：48  
+48. 陈辉，年龄：49  
+49. 伏柳，年龄：49  
+50. 杨玉梅，年龄：49,查询成功完成，已显示解释结果
+2025-11-24 10:37:19,789 - base_agent.simple_agent_manager - INFO - 处理查询: 年龄在四十岁以上的客户有多少逾期的？
+2025-11-24 10:37:27,419 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 10:37:27,423 - base_agent.simple_agent_manager - INFO - 解析意图成功: data_count
+2025-11-24 10:37:27,425 - base_agent.simple_agent_manager - INFO - 使用Text2SQL处理数据查询: 年龄在四十岁以上的客户有多少逾期的？
+2025-11-24 10:37:27,426 - text2sql_module.text2sql_processor - INFO - 处理查询 [cli_session_20251124_102859]: 年龄在四十岁以上的客户有多少逾期的？
+2025-11-24 10:37:31,649 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 10:37:31,652 - text2sql_module.text2sql_processor - INFO - 生成的SQL: SELECT COUNT(*) AS overdue_customer_count FROM customer_info ci INNER JOIN loan_business lb ON ci.CUST_NO = lb.CUST_NO WHERE TIMESTAMPDIFF(YEAR, STR_TO_DATE(ci.BIRTH_DT, '%Y%m%d'), CURDATE()) > 40 AND lb.LN_STATUS = '02'
+2025-11-24 10:37:31,657 - text2sql_module.text2sql_processor - INFO - SQL执行成功，返回1行结果
+2025-11-24 10:37:32,078 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 10:37:32,082 - text2sql_module.text2sql_processor - INFO - 查询处理成功，返回1行结果
+2025-11-24 10:37:32,087 - __main__ - INFO - 年龄在四十岁以上的客户中，有4人存在逾期情况。,查询成功完成，已显示解释结果
+2025-11-24 10:38:02,304 - base_agent.simple_agent_manager - INFO - 处理查询: 给出这四人的名字
+2025-11-24 10:38:05,429 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 10:38:05,431 - base_agent.simple_agent_manager - INFO - 解析意图成功: data_retrieval
+2025-11-24 10:38:05,431 - base_agent.simple_agent_manager - INFO - 使用Text2SQL处理数据查询: 给出这四人的名字
+2025-11-24 10:38:05,431 - text2sql_module.text2sql_processor - INFO - 处理查询 [cli_session_20251124_102859]: 给出这四人的名字
+2025-11-24 10:38:09,320 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 10:38:09,326 - text2sql_module.text2sql_processor - INFO - 生成的SQL: SELECT CUST_NAM FROM customer_info LIMIT 10
+2025-11-24 10:38:09,332 - text2sql_module.text2sql_processor - INFO - SQL执行成功，返回1行结果
+2025-11-24 10:38:09,876 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 10:38:09,881 - text2sql_module.text2sql_processor - INFO - 查询处理成功，返回1行结果
+2025-11-24 10:38:09,886 - __main__ - INFO - 这四人的名字是：徐桂香、李林、闭倩、谢峰。,查询成功完成，已显示解释结果
+2025-11-24 10:40:12,492 - base_agent.simple_agent_manager - INFO - 处理查询: 年龄在四十岁以上的客户有多少逾期的？给出姓名
+2025-11-24 10:40:19,042 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 10:40:19,042 - base_agent.simple_agent_manager - INFO - 解析意图成功: data_retrieval
+2025-11-24 10:40:19,042 - base_agent.simple_agent_manager - INFO - 使用Text2SQL处理数据查询: 年龄在四十岁以上的客户有多少逾期的？给出姓名
+2025-11-24 10:40:19,043 - text2sql_module.text2sql_processor - INFO - 处理查询 [cli_session_20251124_102859]: 年龄在四十岁以上的客户有多少逾期的？给出姓名
+2025-11-24 10:40:23,893 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 10:40:23,899 - text2sql_module.text2sql_processor - INFO - 生成的SQL: SELECT customer_info.CUST_NAM FROM customer_info INNER JOIN loan_business ON customer_info.CUST_NO = loan_business.CUST_NO WHERE TIMESTAMPDIFF(YEAR, STR_TO_DATE(customer_info.BIRTH_DT, '%Y%m%d'), CURDATE()) > 40 AND loan_business.LN_STATUS = '02'
+2025-11-24 10:40:23,905 - text2sql_module.text2sql_processor - INFO - SQL执行成功，返回1行结果
+2025-11-24 10:40:24,632 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 10:40:24,634 - text2sql_module.text2sql_processor - INFO - 查询处理成功，返回1行结果
+2025-11-24 10:40:24,636 - __main__ - INFO - 根据查询结果，年龄在四十岁以上的客户中，有逾期的客户共有4人，他们的姓名分别是：黄成、赵金凤、杨淑华、郑博。,查询成功完成，已显示解释结果
+2025-11-24 10:59:04,871 - logger_set - INFO - 日志系统初始化完成，将记录到myagent.log文件
+2025-11-24 10:59:04,871 - __main__ - INFO - 使用封装的日志系统初始化完成
+2025-11-24 10:59:04,871 - base_agent.simple_agent_manager - INFO - 创建新会话: cli_session_20251124_105904
+2025-11-24 10:59:20,815 - base_agent.simple_agent_manager - INFO - 处理查询: 年龄在四十岁以上的客户有多少逾期的？
+2025-11-24 10:59:21,112 - utils.llm_client - INFO - LLM客户端初始化完成，模型: qwen-plus
+2025-11-24 10:59:21,112 - utils.llm_client - INFO - 使用.env文件配置
+2025-11-24 10:59:27,115 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 10:59:27,127 - base_agent.simple_agent_manager - INFO - 解析意图成功: data_count
+2025-11-24 10:59:27,127 - base_agent.simple_agent_manager - INFO - 使用Text2SQL处理数据查询: 年龄在四十岁以上的客户有多少逾期的？
+2025-11-24 10:59:27,128 - text2sql_module.text2sql_processor - INFO - 处理查询 [cli_session_20251124_105904]: 年龄在四十岁以上的客户有多少逾期的？
+2025-11-24 10:59:27,128 - text2sql_module.text2sql_processor - INFO - 使用用户历史记录增强查询: 用户历史问题:
+用户: 年龄在四十岁以上的客户有多少逾期的？
+
+当前问题: 年龄在四十岁以上的客户有多少逾期的？...
+2025-11-24 10:59:30,727 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 10:59:30,734 - text2sql_module.text2sql_processor - INFO - 生成的SQL: SELECT COUNT(*) AS overdue_customer_count FROM customer_info ci INNER JOIN loan_business lb ON ci.CUST_NO = lb.CUST_NO WHERE YEAR(CURDATE()) - YEAR(ci.BIRTH_DT) > 40 AND lb.LN_STATUS = '02'
+2025-11-24 10:59:30,739 - text2sql_module.text2sql_processor - INFO - SQL执行成功，返回1行结果
+2025-11-24 10:59:31,135 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 10:59:31,139 - text2sql_module.text2sql_processor - INFO - 查询处理成功，返回1行结果
+2025-11-24 10:59:31,141 - __main__ - INFO - 根据查询结果，年龄在四十岁以上的客户中，有4人存在逾期情况。,查询成功完成，已显示解释结果
+2025-11-24 10:59:56,228 - base_agent.simple_agent_manager - INFO - 处理查询: 给出这四人的名字
+2025-11-24 11:00:00,564 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 11:00:00,569 - base_agent.simple_agent_manager - INFO - 解析意图成功: data_retrieval
+2025-11-24 11:00:00,569 - base_agent.simple_agent_manager - INFO - 使用Text2SQL处理数据查询: 给出这四人的名字
+2025-11-24 11:00:00,570 - text2sql_module.text2sql_processor - INFO - 处理查询 [cli_session_20251124_105904]: 给出这四人的名字
+2025-11-24 11:00:00,571 - text2sql_module.text2sql_processor - INFO - 使用用户历史记录增强查询: 用户历史问题:
+用户: 年龄在四十岁以上的客户有多少逾期的？
+用户: 给出这四人的名字
+
+当前问题: 给出这四人的名字...
+2025-11-24 11:00:06,288 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 11:00:06,294 - text2sql_module.text2sql_processor - INFO - 生成的SQL: SELECT customer_info.CUST_NAM FROM customer_info WHERE customer_info.CUST_NO IN ('C1024679213467600282', 'C1126124671950375198', 'C1178779231191697253', 'C1896179073998708285')
+2025-11-24 11:00:06,299 - text2sql_module.text2sql_processor - INFO - SQL执行成功，返回1行结果
+2025-11-24 11:00:06,756 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 11:00:06,760 - text2sql_module.text2sql_processor - INFO - 查询处理成功，返回1行结果
+2025-11-24 11:00:06,764 - __main__ - INFO - 这四人的名字分别是：徐桂香、李林、闭倩、陈丽丽。,查询成功完成，已显示解释结果
+2025-11-24 11:01:45,701 - base_agent.simple_agent_manager - INFO - 处理查询: 年龄在四十岁以上的客户有多少逾期的？给出它们的名字
+2025-11-24 11:01:51,396 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 11:01:51,397 - base_agent.simple_agent_manager - INFO - 解析意图成功: data_count
+2025-11-24 11:01:51,397 - base_agent.simple_agent_manager - INFO - 使用Text2SQL处理数据查询: 年龄在四十岁以上的客户有多少逾期的？给出它们的名字
+2025-11-24 11:01:51,398 - text2sql_module.text2sql_processor - INFO - 处理查询 [cli_session_20251124_105904]: 年龄在四十岁以上的客户有多少逾期的？给出它们的名字
+2025-11-24 11:01:51,398 - text2sql_module.text2sql_processor - INFO - 使用用户历史记录增强查询: 用户历史问题:
+用户: 年龄在四十岁以上的客户有多少逾期的？
+用户: 给出这四人的名字
+用户: 年龄在四十岁以上的客户有多少逾期的？给出它们的名字
+
+当前问题: 年龄在四十岁以上的客户有多少逾期的？给...
+2025-11-24 11:01:55,780 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 11:01:55,786 - text2sql_module.text2sql_processor - INFO - 生成的SQL: SELECT customer_info.CUST_NAM FROM customer_info INNER JOIN loan_business ON customer_info.CUST_NO = loan_business.CUST_NO WHERE YEAR(CURDATE()) - YEAR(customer_info.BIRTH_DT) > 40 AND loan_business.LN_STATUS = '02'
+2025-11-24 11:01:55,788 - text2sql_module.text2sql_processor - INFO - SQL执行成功，返回1行结果
+2025-11-24 11:01:56,529 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 11:01:56,534 - text2sql_module.text2sql_processor - INFO - 查询处理成功，返回1行结果
+2025-11-24 11:01:56,539 - __main__ - INFO - 根据查询结果，年龄在四十岁以上的逾期客户有4位，他们的名字分别是：黄成、赵金凤、杨淑华、郑博。,查询成功完成，已显示解释结果
+2025-11-24 11:13:08,641 - logger_set - INFO - 日志系统初始化完成，将记录到myagent.log文件
+2025-11-24 11:13:08,641 - __main__ - INFO - 使用封装的日志系统初始化完成
+2025-11-24 11:13:08,641 - base_agent.simple_agent_manager - INFO - 创建新会话: cli_session_20251124_111308
+2025-11-24 11:13:12,336 - base_agent.simple_agent_manager - INFO - 处理查询: 年龄在四十岁以上的客户有多少逾期的？
+2025-11-24 11:13:12,635 - utils.llm_client - INFO - LLM客户端初始化完成，模型: qwen-plus
+2025-11-24 11:13:12,635 - utils.llm_client - INFO - 使用.env文件配置
+2025-11-24 11:13:17,602 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 11:13:17,614 - base_agent.simple_agent_manager - INFO - 解析意图成功: data_count
+2025-11-24 11:13:17,614 - base_agent.simple_agent_manager - INFO - 使用Text2SQL处理数据查询: 年龄在四十岁以上的客户有多少逾期的？
+2025-11-24 11:13:17,615 - text2sql_module.text2sql_processor - INFO - 处理查询 [cli_session_20251124_111308]: 年龄在四十岁以上的客户有多少逾期的？
+2025-11-24 11:13:17,615 - text2sql_module.text2sql_processor - INFO - 将用户历史记录作为上下文提示词传递给大模型: 
+                        上下文信息：
+                        历史问题 1: 年龄在四十岁以上的客户有多少逾期的？
+
+                ...
+2025-11-24 11:13:17,636 - text2sql_module.text2sql_processor - ERROR - SQL生成失败: 'question'
+2025-11-24 11:16:17,673 - logger_set - INFO - 日志系统初始化完成，将记录到myagent.log文件
+2025-11-24 11:16:17,673 - __main__ - INFO - 使用封装的日志系统初始化完成
+2025-11-24 11:16:17,673 - base_agent.simple_agent_manager - INFO - 创建新会话: cli_session_20251124_111617
+2025-11-24 11:16:35,404 - base_agent.simple_agent_manager - INFO - 处理查询: 年龄在四十岁以上的客户有多少逾期的？
+2025-11-24 11:16:35,707 - utils.llm_client - INFO - LLM客户端初始化完成，模型: qwen-plus
+2025-11-24 11:16:35,707 - utils.llm_client - INFO - 使用.env文件配置
+2025-11-24 11:16:40,480 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 11:16:40,491 - base_agent.simple_agent_manager - INFO - 解析意图成功: data_count
+2025-11-24 11:16:40,491 - base_agent.simple_agent_manager - INFO - 使用Text2SQL处理数据查询: 年龄在四十岁以上的客户有多少逾期的？
+2025-11-24 11:16:40,492 - text2sql_module.text2sql_processor - INFO - 处理查询 [cli_session_20251124_111617]: 年龄在四十岁以上的客户有多少逾期的？
+2025-11-24 11:16:40,492 - text2sql_module.text2sql_processor - INFO - 将用户历史记录作为上下文提示词传递给大模型: 
+                        上下文信息：
+                        历史问题 1: 年龄在四十岁以上的客户有多少逾期的？
+
+                ...
+2025-11-24 11:16:45,218 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 11:16:45,225 - text2sql_module.text2sql_processor - INFO - 生成的SQL: SELECT COUNT(*) AS overdue_customer_count FROM customer_info WHERE YEAR(CURDATE()) - YEAR(BIRTH_DT) > 40 AND CUST_NO IN (SELECT CUST_NO FROM loan_business WHERE LN_STATUS = '02')
+2025-11-24 11:16:45,230 - text2sql_module.text2sql_processor - INFO - SQL执行成功，返回1行结果
+2025-11-24 11:16:45,713 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 11:16:45,714 - text2sql_module.text2sql_processor - INFO - 查询处理成功，返回1行结果
+2025-11-24 11:16:45,716 - __main__ - INFO - 根据查询结果，年龄在四十岁以上的客户中，有4人存在逾期情况。,查询成功完成，已显示解释结果
+2025-11-24 11:16:57,611 - base_agent.simple_agent_manager - INFO - 处理查询: 给出这四人的名字
+2025-11-24 11:17:04,222 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 11:17:04,225 - base_agent.simple_agent_manager - INFO - 解析意图成功: data_retrieval
+2025-11-24 11:17:04,227 - base_agent.simple_agent_manager - INFO - 使用Text2SQL处理数据查询: 给出这四人的名字
+2025-11-24 11:17:04,228 - text2sql_module.text2sql_processor - INFO - 处理查询 [cli_session_20251124_111617]: 给出这四人的名字
+2025-11-24 11:17:04,229 - text2sql_module.text2sql_processor - INFO - 将用户历史记录作为上下文提示词传递给大模型: 
+                        上下文信息：
+                        历史问题 1: 年龄在四十岁以上的客户有多少逾期的？
+历史问题 2: 给出这四人的名字
+...
+2025-11-24 11:17:11,468 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 11:17:11,470 - text2sql_module.text2sql_processor - INFO - 生成的SQL: SELECT CUST_NAM FROM customer_info WHERE CUST_NO IN ('C1024679213467600282', 'C1126124671950375198', 'C1178779231191697253', 'C1896179073998708285')
+2025-11-24 11:17:11,472 - text2sql_module.text2sql_processor - INFO - SQL执行成功，返回1行结果
+2025-11-24 11:17:12,049 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 11:17:12,053 - text2sql_module.text2sql_processor - INFO - 查询处理成功，返回1行结果
+2025-11-24 11:17:12,058 - __main__ - INFO - 这四人的名字分别是：徐桂香、李林、闭倩、陈丽丽。,查询成功完成，已显示解释结果
+2025-11-24 11:21:44,101 - logger_set - INFO - 日志系统初始化完成，将记录到myagent.log文件
+2025-11-24 11:21:44,101 - __main__ - INFO - 使用封装的日志系统初始化完成
+2025-11-24 11:21:44,102 - base_agent.simple_agent_manager - INFO - 创建新会话: cli_session_20251124_112144
+2025-11-24 11:21:46,524 - base_agent.simple_agent_manager - INFO - 处理查询: 年龄在四十岁以上的客户有多少逾期的？
+2025-11-24 11:21:46,822 - utils.llm_client - INFO - LLM客户端初始化完成，模型: qwen-plus
+2025-11-24 11:21:46,823 - utils.llm_client - INFO - 使用.env文件配置
+2025-11-24 11:21:50,778 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 11:21:50,802 - base_agent.simple_agent_manager - INFO - 解析意图成功: data_count
+2025-11-24 11:21:50,803 - base_agent.simple_agent_manager - INFO - 使用Text2SQL处理数据查询: 年龄在四十岁以上的客户有多少逾期的？
+2025-11-24 11:21:50,803 - text2sql_module.text2sql_processor - INFO - 处理查询 [cli_session_20251124_112144]: 年龄在四十岁以上的客户有多少逾期的？
+2025-11-24 11:21:50,804 - text2sql_module.text2sql_processor - INFO - 将用户历史记录作为上下文提示词传递给大模型: 
+                        上下文信息：
+                        历史问题 1: 年龄在四十岁以上的客户有多少逾期的？
+
+                ...
+2025-11-24 11:21:55,258 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 11:21:55,265 - text2sql_module.text2sql_processor - INFO - 生成的SQL: SELECT COUNT(*) AS overdue_customer_count FROM customer_info WHERE YEAR(CURDATE()) - YEAR(BIRTH_DT) > 40 AND CUST_NO IN (SELECT CUST_NO FROM loan_business WHERE LN_STATUS = '02')
+2025-11-24 11:21:55,267 - text2sql_module.text2sql_processor - INFO - SQL执行成功，返回1行结果
+2025-11-24 11:21:55,861 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 11:21:55,866 - text2sql_module.text2sql_processor - INFO - 查询处理成功，返回1行结果
+2025-11-24 11:21:55,870 - __main__ - INFO - 根据查询结果，年龄在四十岁以上的客户中，有4人存在逾期情况。,查询成功完成，已显示解释结果
+2025-11-24 11:22:01,517 - base_agent.simple_agent_manager - INFO - 处理查询: 给出这四人的名字
+2025-11-24 11:22:04,476 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 11:22:04,479 - base_agent.simple_agent_manager - INFO - 解析意图成功: data_retrieval
+2025-11-24 11:22:04,481 - base_agent.simple_agent_manager - INFO - 使用Text2SQL处理数据查询: 给出这四人的名字
+2025-11-24 11:22:04,482 - text2sql_module.text2sql_processor - INFO - 处理查询 [cli_session_20251124_112144]: 给出这四人的名字
+2025-11-24 11:22:04,483 - text2sql_module.text2sql_processor - INFO - 将用户历史记录作为上下文提示词传递给大模型: 
+                        上下文信息：
+                        历史问题 1: 年龄在四十岁以上的客户有多少逾期的？
+历史问题 2: 给出这四人的名字
+...
+2025-11-24 11:22:10,805 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 11:22:10,806 - text2sql_module.text2sql_processor - INFO - 生成的SQL: SELECT CUST_NAM FROM customer_info WHERE CUST_NO IN ('C1024679213467600282', 'C1126124671950375198', 'C1178779231191697253', 'C1896179073998708285')
+2025-11-24 11:22:10,808 - text2sql_module.text2sql_processor - INFO - SQL执行成功，返回1行结果
+2025-11-24 11:22:11,433 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 11:22:11,438 - text2sql_module.text2sql_processor - INFO - 查询处理成功，返回1行结果
+2025-11-24 11:22:11,443 - __main__ - INFO - 这四人的名字分别是：徐桂香、李林、闭倩、陈丽丽。,查询成功完成，已显示解释结果
+2025-11-24 11:22:36,867 - base_agent.simple_agent_manager - INFO - 处理查询: 年龄在四十岁以上的客户有多少逾期的？给出他们的名字
+2025-11-24 11:22:41,963 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 11:22:41,964 - base_agent.simple_agent_manager - INFO - 解析意图成功: data_count
+2025-11-24 11:22:41,964 - base_agent.simple_agent_manager - INFO - 使用Text2SQL处理数据查询: 年龄在四十岁以上的客户有多少逾期的？给出他们的名字
+2025-11-24 11:22:41,965 - text2sql_module.text2sql_processor - INFO - 处理查询 [cli_session_20251124_112144]: 年龄在四十岁以上的客户有多少逾期的？给出他们的名字
+2025-11-24 11:22:41,965 - text2sql_module.text2sql_processor - INFO - 将用户历史记录作为上下文提示词传递给大模型: 
+                        上下文信息：
+                        历史问题 1: 年龄在四十岁以上的客户有多少逾期的？
+历史问题 2: 给出这四人的名字
+...
+2025-11-24 11:22:46,697 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 11:22:46,700 - text2sql_module.text2sql_processor - INFO - 生成的SQL: SELECT customer_info.CUST_NAM FROM customer_info INNER JOIN loan_business ON customer_info.CUST_NO = loan_business.CUST_NO WHERE TIMESTAMPDIFF(YEAR, STR_TO_DATE(customer_info.BIRTH_DT, '%Y%m%d'), CURDATE()) > 40 AND loan_business.LN_STATUS = '02'
+2025-11-24 11:22:46,703 - text2sql_module.text2sql_processor - INFO - SQL执行成功，返回1行结果
+2025-11-24 11:22:47,358 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 11:22:47,363 - text2sql_module.text2sql_processor - INFO - 查询处理成功，返回1行结果
+2025-11-24 11:22:47,367 - __main__ - INFO - 根据查询结果，年龄在四十岁以上的逾期客户有4位，他们的名字分别是：黄成、赵金凤、杨淑华、郑博。,查询成功完成，已显示解释结果
+2025-11-24 13:05:23,000 - logger_set - INFO - 日志系统初始化完成，将记录到myagent.log文件
+2025-11-24 13:05:23,000 - __main__ - INFO - 使用封装的日志系统初始化完成
+2025-11-24 13:05:23,000 - base_agent.simple_agent_manager - INFO - 创建新会话: cli_session_20251124_130523
+2025-11-24 13:05:26,739 - base_agent.simple_agent_manager - INFO - 处理查询: 年龄在四十岁以上的客户有多少逾期的？
+2025-11-24 13:05:27,035 - utils.llm_client - INFO - LLM客户端初始化完成，模型: qwen-plus
+2025-11-24 13:05:27,035 - utils.llm_client - INFO - 使用.env文件配置
+2025-11-24 13:05:32,111 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 13:05:32,133 - base_agent.simple_agent_manager - INFO - 解析意图成功: data_count
+2025-11-24 13:05:32,133 - base_agent.simple_agent_manager - INFO - 使用Text2SQL处理数据查询: 年龄在四十岁以上的客户有多少逾期的？
+2025-11-24 13:05:32,134 - text2sql_module.text2sql_processor - INFO - 处理查询 [cli_session_20251124_130523]: 年龄在四十岁以上的客户有多少逾期的？
+2025-11-24 13:05:32,135 - text2sql_module.text2sql_processor - INFO - 将用户历史记录作为上下文提示词传递给大模型: 
+                        重要提示：请特别注意当前问题与历史问题之间的上下文关联，确保正确理解所有代词的指代关系！
+                        
+     ...
+2025-11-24 13:05:36,235 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 13:05:36,242 - text2sql_module.text2sql_processor - INFO - 生成的SQL: SELECT COUNT(*) AS overdue_customer_count FROM customer_info WHERE YEAR(CURDATE()) - YEAR(BIRTH_DT) > 40 AND CUST_NO IN (SELECT CUST_NO FROM loan_business WHERE LN_STATUS = '02')
+2025-11-24 13:05:36,244 - text2sql_module.text2sql_processor - INFO - SQL执行成功，返回1行结果
+2025-11-24 13:05:36,746 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 13:05:36,747 - text2sql_module.text2sql_processor - INFO - 查询处理成功，返回1行结果
+2025-11-24 13:05:36,749 - __main__ - INFO - 根据查询结果，年龄在四十岁以上的客户中，有4人存在逾期情况。,查询成功完成，已显示解释结果
+2025-11-24 13:05:40,465 - base_agent.simple_agent_manager - INFO - 处理查询: 给出这四人的名字
+2025-11-24 13:05:43,895 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 13:05:43,897 - base_agent.simple_agent_manager - INFO - 解析意图成功: data_retrieval
+2025-11-24 13:05:43,898 - base_agent.simple_agent_manager - INFO - 使用Text2SQL处理数据查询: 给出这四人的名字
+2025-11-24 13:05:43,899 - text2sql_module.text2sql_processor - INFO - 处理查询 [cli_session_20251124_130523]: 给出这四人的名字
+2025-11-24 13:05:43,900 - text2sql_module.text2sql_processor - INFO - 将用户历史记录作为上下文提示词传递给大模型: 
+                        重要提示：请特别注意当前问题与历史问题之间的上下文关联，确保正确理解所有代词的指代关系！
+                        
+     ...
+2025-11-24 13:05:48,476 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 13:05:48,482 - text2sql_module.text2sql_processor - INFO - 生成的SQL: SELECT CUST_NAM FROM customer_info WHERE CUST_NO IN ('C1024679213467600282', 'C1126124671950375198', 'C1178779231191697253', 'C1896179073998708285')
+2025-11-24 13:05:48,487 - text2sql_module.text2sql_processor - INFO - SQL执行成功，返回1行结果
+2025-11-24 13:05:48,998 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 13:05:49,002 - text2sql_module.text2sql_processor - INFO - 查询处理成功，返回1行结果
+2025-11-24 13:05:49,007 - __main__ - INFO - 这四人的名字分别是：徐桂香、李林、闭倩、陈丽丽。,查询成功完成，已显示解释结果
+2025-11-24 13:31:27,439 - logger_set - INFO - 日志系统初始化完成，将记录到myagent.log文件
+2025-11-24 13:31:27,440 - __main__ - INFO - 使用封装的日志系统初始化完成
+2025-11-24 13:31:27,440 - base_agent.simple_agent_manager - INFO - 创建新会话: cli_session_20251124_133127
+2025-11-24 13:31:31,081 - base_agent.simple_agent_manager - INFO - 处理查询: 年龄在四十岁以上的客户有多少逾期的？
+2025-11-24 13:31:31,377 - utils.llm_client - INFO - LLM客户端初始化完成，模型: qwen-plus
+2025-11-24 13:31:31,377 - utils.llm_client - INFO - 使用.env文件配置
+2025-11-24 13:31:39,464 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 13:31:39,474 - base_agent.simple_agent_manager - INFO - 解析意图成功: data_count
+2025-11-24 13:31:39,474 - base_agent.simple_agent_manager - INFO - 使用Text2SQL处理数据查询: 年龄在四十岁以上的客户有多少逾期的？
+2025-11-24 13:31:39,475 - text2sql_module.text2sql_processor - INFO - 处理查询 [cli_session_20251124_133127]: 年龄在四十岁以上的客户有多少逾期的？
+2025-11-24 13:31:39,475 - text2sql_module.text2sql_processor - INFO - 将结构化对话历史作为上下文提示词传递给大模型: 
+                    【重要上下文关联要求】
+                    请仔细分析以下完整对话历史，确保正确理解当前问题中的所有代词（如'这'、'他们'、'四人'等）...
+2025-11-24 13:31:47,590 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 13:31:47,595 - text2sql_module.text2sql_processor - INFO - 生成的SQL: SELECT * FROM customer_info INNER JOIN deposit_business ON customer_info.CUST_NO = deposit_business.CUST_NO INNER JOIN loan_business ON customer_info.CUST_NO = loan_business.CUST_NO INNER JOIN product_info ON (deposit_business.PROD_CD = product_info.PROD_CD OR loan_business.PROD_CD = product_info.PROD_CD) WHERE customer_info.CUST_NO = 'C1896179073998708285'
+2025-11-24 13:31:47,601 - text2sql_module.text2sql_processor - INFO - SQL执行成功，返回1行结果
+2025-11-24 13:31:48,812 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 13:31:48,817 - text2sql_module.text2sql_processor - INFO - 查询处理成功，返回1行结果
+2025-11-24 13:31:48,822 - __main__ - INFO - 根据查询结果，客户“陈丽丽”（CUST_NO: C1896179073998708285）的年龄为1995年8月10日出生，当前年龄为29岁，未满40岁。因此，该客户不符合“年龄在四十岁以上”的条件，也没有逾期记录。,查询成功完成，已显示解释结果
+2025-11-24 13:32:20,716 - base_agent.simple_agent_manager - INFO - 处理查询: 年龄在四十岁以上的客户有多少逾期的？
+2025-11-24 13:32:28,402 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 13:32:28,403 - base_agent.simple_agent_manager - INFO - 解析意图成功: data_count
+2025-11-24 13:32:28,403 - base_agent.simple_agent_manager - INFO - 使用Text2SQL处理数据查询: 年龄在四十岁以上的客户有多少逾期的？
+2025-11-24 13:32:28,404 - text2sql_module.text2sql_processor - INFO - 处理查询 [cli_session_20251124_133127]: 年龄在四十岁以上的客户有多少逾期的？
+2025-11-24 13:32:28,404 - text2sql_module.text2sql_processor - INFO - 将结构化对话历史作为上下文提示词传递给大模型: 
+                    【重要上下文关联要求】
+                    请仔细分析以下完整对话历史，确保正确理解当前问题中的所有代词（如'这'、'他们'、'四人'等）...
+2025-11-24 13:32:38,455 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 13:32:38,456 - text2sql_module.text2sql_processor - INFO - 生成的SQL: SELECT * FROM customer_info INNER JOIN deposit_business ON customer_info.CUST_NO = deposit_business.CUST_NO INNER JOIN loan_business ON customer_info.CUST_NO = loan_business.CUST_NO INNER JOIN product_info ON (deposit_business.PROD_CD = product_info.PROD_CD OR loan_business.PROD_CD = product_info.PROD_CD) WHERE customer_info.CUST_NO = 'C1896179073998708285'
+2025-11-24 13:32:38,459 - text2sql_module.text2sql_processor - INFO - SQL执行成功，返回1行结果
+2025-11-24 13:32:39,630 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 13:32:39,634 - text2sql_module.text2sql_processor - INFO - 查询处理成功，返回1行结果
+2025-11-24 13:32:39,637 - __main__ - INFO - 根据查询结果，客户“陈丽丽”（CUST_NO: C1896179073998708285）年龄为28岁（出生日期为1995年8月10日），未达到四十岁。因此，该客户不符合“年龄在四十岁以上”的条件，也没有逾期记录。,查询成功完成，已显示解释结果
+2025-11-24 13:33:09,934 - logger_set - INFO - 日志系统初始化完成，将记录到myagent.log文件
+2025-11-24 13:33:09,935 - __main__ - INFO - 使用封装的日志系统初始化完成
+2025-11-24 13:33:09,935 - base_agent.simple_agent_manager - INFO - 创建新会话: cli_session_20251124_133309
+2025-11-24 13:33:13,966 - base_agent.simple_agent_manager - INFO - 处理查询: 年龄在四十岁以上的客户有多少逾期的？
+2025-11-24 13:33:14,258 - utils.llm_client - INFO - LLM客户端初始化完成，模型: qwen-plus
+2025-11-24 13:33:14,258 - utils.llm_client - INFO - 使用.env文件配置
+2025-11-24 13:33:20,150 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 13:33:20,162 - base_agent.simple_agent_manager - INFO - 解析意图成功: data_count
+2025-11-24 13:33:20,162 - base_agent.simple_agent_manager - INFO - 使用Text2SQL处理数据查询: 年龄在四十岁以上的客户有多少逾期的？
+2025-11-24 13:33:20,162 - text2sql_module.text2sql_processor - INFO - 处理查询 [cli_session_20251124_133309]: 年龄在四十岁以上的客户有多少逾期的？
+2025-11-24 13:33:20,163 - text2sql_module.text2sql_processor - INFO - 将用户历史记录作为上下文提示词传递给大模型: 
+                        上下文信息：
+                        历史问题 1: 年龄在四十岁以上的客户有多少逾期的？
+
+                ...
+2025-11-24 13:33:24,571 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 13:33:24,578 - text2sql_module.text2sql_processor - INFO - 生成的SQL: SELECT COUNT(*) AS overdue_customer_count FROM customer_info WHERE TIMESTAMPDIFF(YEAR, STR_TO_DATE(BIRTH_DT, '%Y%m%d'), CURDATE()) > 40 AND CUST_NO IN (SELECT CUST_NO FROM loan_business WHERE LN_STATUS = '02')
+2025-11-24 13:33:24,585 - text2sql_module.text2sql_processor - INFO - SQL执行成功，返回1行结果
+2025-11-24 13:33:25,071 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 13:33:25,074 - text2sql_module.text2sql_processor - INFO - 查询处理成功，返回1行结果
+2025-11-24 13:33:25,077 - __main__ - INFO - 根据查询结果，年龄在四十岁以上的客户中，有4人存在逾期情况。,查询成功完成，已显示解释结果
+2025-11-24 13:43:20,649 - logger_set - INFO - 日志系统初始化完成，将记录到myagent.log文件
+2025-11-24 13:43:20,649 - __main__ - INFO - 使用封装的日志系统初始化完成
+2025-11-24 13:43:20,650 - base_agent.simple_agent_manager - INFO - 创建新会话: cli_session_20251124_134320
+2025-11-24 13:43:24,561 - base_agent.simple_agent_manager - INFO - 处理查询: 年龄在四十岁以上的客户有多少逾期的？
+2025-11-24 13:43:24,854 - utils.llm_client - INFO - LLM客户端初始化完成，模型: qwen-plus
+2025-11-24 13:43:24,854 - utils.llm_client - INFO - 使用.env文件配置
+2025-11-24 13:43:30,299 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 13:43:30,306 - base_agent.simple_agent_manager - INFO - 解析意图成功: data_count
+2025-11-24 13:43:30,306 - base_agent.simple_agent_manager - INFO - 使用Text2SQL处理数据查询: 年龄在四十岁以上的客户有多少逾期的？
+2025-11-24 13:43:30,307 - text2sql_module.text2sql_processor - INFO - 处理查询 [cli_session_20251124_134320]: 年龄在四十岁以上的客户有多少逾期的？
+2025-11-24 13:43:30,309 - text2sql_module.text2sql_processor - ERROR - 查询处理失败: Completions.create() got an unexpected keyword argument 'prompt'
+2025-11-24 13:47:05,284 - logger_set - INFO - 日志系统初始化完成，将记录到myagent.log文件
+2025-11-24 13:47:05,284 - __main__ - INFO - 使用封装的日志系统初始化完成
+2025-11-24 13:47:05,285 - base_agent.simple_agent_manager - INFO - 创建新会话: cli_session_20251124_134705
+2025-11-24 13:47:07,509 - base_agent.simple_agent_manager - INFO - 处理查询: 年龄在四十岁以上的客户有多少逾期的？
+2025-11-24 13:47:07,811 - utils.llm_client - INFO - LLM客户端初始化完成，模型: qwen-plus
+2025-11-24 13:47:07,811 - utils.llm_client - INFO - 使用.env文件配置
+2025-11-24 13:47:15,288 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 13:47:15,296 - base_agent.simple_agent_manager - INFO - 解析意图成功: data_count
+2025-11-24 13:47:15,296 - base_agent.simple_agent_manager - INFO - 使用Text2SQL处理数据查询: 年龄在四十岁以上的客户有多少逾期的？
+2025-11-24 13:47:15,297 - text2sql_module.text2sql_processor - INFO - 处理查询 [cli_session_20251124_134705]: 年龄在四十岁以上的客户有多少逾期的？
+2025-11-24 13:47:15,812 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 13:47:15,816 - text2sql_module.text2sql_processor - INFO - 将用户历史记录作为上下文提示词传递给大模型: 
+                        上下文信息：
+                        历史问题 1: 年龄在四十岁以上的客户有多少逾期的？
+                 ...
+2025-11-24 13:47:19,178 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 13:47:19,184 - text2sql_module.text2sql_processor - INFO - 生成的SQL: SELECT COUNT(*) AS overdue_count FROM loan_business WHERE CUST_NO IN (SELECT CUST_NO FROM customer_info WHERE YEAR(CURDATE()) - YEAR(BIRTH_DT) > 40) AND LN_STATUS = '02'
+2025-11-24 13:47:19,190 - text2sql_module.text2sql_processor - INFO - SQL执行成功，返回1行结果
+2025-11-24 13:47:19,575 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 13:47:19,577 - text2sql_module.text2sql_processor - INFO - 查询处理成功，返回1行结果
+2025-11-24 13:47:19,579 - __main__ - INFO - 根据查询结果，年龄40岁以上的客户中，逾期的客户数量为4人。,查询成功完成，已显示解释结果
+2025-11-24 13:47:30,598 - base_agent.simple_agent_manager - INFO - 处理查询: 给出这四人的名字
+2025-11-24 13:47:35,026 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 13:47:35,030 - base_agent.simple_agent_manager - INFO - 解析意图成功: data_retrieval
+2025-11-24 13:47:35,031 - base_agent.simple_agent_manager - INFO - 使用Text2SQL处理数据查询: 给出这四人的名字
+2025-11-24 13:47:35,033 - text2sql_module.text2sql_processor - INFO - 处理查询 [cli_session_20251124_134705]: 给出这四人的名字
+2025-11-24 13:47:35,380 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 13:47:35,386 - text2sql_module.text2sql_processor - INFO - 将用户历史记录作为上下文提示词传递给大模型: 
+                        上下文信息：
+                        历史问题 1: 年龄在四十岁以上的客户有多少逾期的？
+历史问题 2: 给出这四人的名字
+...
+2025-11-24 13:47:39,224 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 13:47:39,226 - text2sql_module.text2sql_processor - INFO - 生成的SQL: SELECT CUST_NAM FROM customer_info WHERE CUST_NO IN ('C1024679213467600282', 'C1126124671950375198', 'C1178779231191697253', 'C1896179073998708285')
+2025-11-24 13:47:39,227 - text2sql_module.text2sql_processor - INFO - SQL执行成功，返回1行结果
+2025-11-24 13:47:39,685 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 13:47:39,687 - text2sql_module.text2sql_processor - INFO - 查询处理成功，返回1行结果
+2025-11-24 13:47:39,689 - __main__ - INFO - 这四人的名字分别是：徐桂香、李林、闭倩、陈丽丽。,查询成功完成，已显示解释结果
+2025-11-24 13:51:02,543 - logger_set - INFO - 日志系统初始化完成，将记录到myagent.log文件
+2025-11-24 13:51:02,544 - __main__ - INFO - 使用封装的日志系统初始化完成
+2025-11-24 13:51:02,544 - base_agent.simple_agent_manager - INFO - 创建新会话: cli_session_20251124_135102
+2025-11-24 13:51:04,956 - base_agent.simple_agent_manager - INFO - 处理查询: 年龄在四十岁以上的客户有多少逾期的？
+2025-11-24 13:51:05,253 - utils.llm_client - INFO - LLM客户端初始化完成，模型: qwen-plus
+2025-11-24 13:51:05,254 - utils.llm_client - INFO - 使用.env文件配置
+2025-11-24 13:51:13,978 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 13:51:13,990 - base_agent.simple_agent_manager - INFO - 解析意图成功: data_count
+2025-11-24 13:51:13,990 - base_agent.simple_agent_manager - INFO - 使用Text2SQL处理数据查询: 年龄在四十岁以上的客户有多少逾期的？
+2025-11-24 13:51:13,991 - text2sql_module.text2sql_processor - INFO - 处理查询 [cli_session_20251124_135102]: 年龄在四十岁以上的客户有多少逾期的？
+2025-11-24 13:51:14,387 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 13:51:14,388 - text2sql_module.text2sql_processor - INFO - 将用户历史记录作为上下文提示词传递给大模型: 
+                        上下文信息：
+                        历史问题 1: 年龄在四十岁以上的客户有多少逾期的？
+                 ...
+2025-11-24 13:51:17,851 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 13:51:17,853 - text2sql_module.text2sql_processor - INFO - 生成的SQL: SELECT COUNT(*) AS overdue_count FROM loan_business WHERE CUST_NO IN (SELECT CUST_NO FROM customer_info WHERE YEAR(CURDATE()) - YEAR(FROM_DATE(BIRTH_DT)) > 40) AND LN_STATUS = '02'
+2025-11-24 13:51:17,867 - text2sql_module.text2sql_processor - ERROR - SQL执行失败: (pymysql.err.OperationalError) (1305, 'FUNCTION mysql2.FROM_DATE does not exist')
+[SQL: SELECT COUNT(*) AS overdue_count FROM loan_business WHERE CUST_NO IN (SELECT CUST_NO FROM customer_info WHERE YEAR(CURDATE()) - YEAR(FROM_DATE(BIRTH_DT)) > 40) AND LN_STATUS = '02']
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2025-11-24 13:51:17,867 - text2sql_module.text2sql_processor - INFO - 查询处理成功，返回0行结果
+2025-11-24 13:51:17,869 - __main__ - INFO - 查询执行失败：SQL执行失败: (pymysql.err.OperationalError) (1305, 'FUNCTION mysql2.FROM_DATE does not exist')
+[SQL: SELECT COUNT(*) AS overdue_count FROM loan_business WHERE CUST_NO IN (SELECT CUST_NO FROM customer_info WHERE YEAR(CURDATE()) - YEAR(FROM_DATE(BIRTH_DT)) > 40) AND LN_STATUS = '02']
+(Background on this error at: https://sqlalche.me/e/20/e3q8),查询成功完成，已显示解释结果
+2025-11-24 13:51:25,516 - base_agent.simple_agent_manager - INFO - 处理查询: 年龄在四十岁以上的客户有多少逾期的？
+2025-11-24 13:51:30,275 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 13:51:30,278 - base_agent.simple_agent_manager - INFO - 解析意图成功: data_count
+2025-11-24 13:51:30,279 - base_agent.simple_agent_manager - INFO - 使用Text2SQL处理数据查询: 年龄在四十岁以上的客户有多少逾期的？
+2025-11-24 13:51:30,280 - text2sql_module.text2sql_processor - INFO - 处理查询 [cli_session_20251124_135102]: 年龄在四十岁以上的客户有多少逾期的？
+2025-11-24 13:51:30,683 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 13:51:30,688 - text2sql_module.text2sql_processor - INFO - 将用户历史记录作为上下文提示词传递给大模型: 
+                        上下文信息：
+                        历史问题 1: 年龄在四十岁以上的客户有多少逾期的？
+历史问题 2: 年龄在四十岁以上的...
+2025-11-24 13:51:34,324 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 13:51:34,330 - text2sql_module.text2sql_processor - INFO - 生成的SQL: SELECT COUNT(*) AS overdue_customer_count FROM customer_info ci INNER JOIN loan_business lb ON ci.CUST_NO = lb.CUST_NO WHERE TIMESTAMPDIFF(YEAR, STR_TO_DATE(ci.BIRTH_DT, '%Y%m%d'), CURDATE()) > 40 AND lb.LN_STATUS = '02'
+2025-11-24 13:51:34,332 - text2sql_module.text2sql_processor - INFO - SQL执行成功，返回1行结果
+2025-11-24 13:51:34,708 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 13:51:34,713 - text2sql_module.text2sql_processor - INFO - 查询处理成功，返回1行结果
+2025-11-24 13:51:34,718 - __main__ - INFO - 根据查询结果，年龄40岁以上的逾期客户共有4人。,查询成功完成，已显示解释结果
+2025-11-24 13:51:50,088 - base_agent.simple_agent_manager - INFO - 处理查询: 给出这四人的名字
+2025-11-24 13:51:53,024 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 13:51:53,027 - base_agent.simple_agent_manager - INFO - 解析意图成功: data_retrieval
+2025-11-24 13:51:53,028 - base_agent.simple_agent_manager - INFO - 使用Text2SQL处理数据查询: 给出这四人的名字
+2025-11-24 13:51:53,029 - text2sql_module.text2sql_processor - INFO - 处理查询 [cli_session_20251124_135102]: 给出这四人的名字
+2025-11-24 13:51:53,365 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 13:51:53,367 - text2sql_module.text2sql_processor - INFO - 将用户历史记录作为上下文提示词传递给大模型: 
+                        上下文信息：
+                        历史问题 1: 年龄在四十岁以上的客户有多少逾期的？
+历史问题 2: 年龄在四十岁以上的...
+2025-11-24 13:51:59,167 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 13:51:59,170 - text2sql_module.text2sql_processor - INFO - 生成的SQL: SELECT CUST_NAM FROM customer_info WHERE CUST_NO IN ('C1024679213467600282', 'C1126124671950375198', 'C1178779231191697253', 'C1896179073998708285')
+2025-11-24 13:51:59,174 - text2sql_module.text2sql_processor - INFO - SQL执行成功，返回1行结果
+2025-11-24 13:51:59,563 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 13:51:59,565 - text2sql_module.text2sql_processor - INFO - 查询处理成功，返回1行结果
+2025-11-24 13:51:59,567 - __main__ - INFO - 这四人的名字分别是：徐桂香、李林、闭倩、陈丽丽。,查询成功完成，已显示解释结果
+2025-11-24 13:55:10,929 - logger_set - INFO - 日志系统初始化完成，将记录到myagent.log文件
+2025-11-24 13:55:10,929 - __main__ - INFO - 使用封装的日志系统初始化完成
+2025-11-24 13:55:10,929 - base_agent.simple_agent_manager - INFO - 创建新会话: cli_session_20251124_135510
+2025-11-24 13:55:13,448 - base_agent.simple_agent_manager - INFO - 处理查询: 年龄在四十岁以上的客户有多少逾期的？
+2025-11-24 13:55:13,750 - utils.llm_client - INFO - LLM客户端初始化完成，模型: qwen-plus
+2025-11-24 13:55:13,751 - utils.llm_client - INFO - 使用.env文件配置
+2025-11-24 13:55:18,255 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 13:55:18,266 - base_agent.simple_agent_manager - INFO - 解析意图成功: data_count
+2025-11-24 13:55:18,267 - base_agent.simple_agent_manager - INFO - 使用Text2SQL处理数据查询: 年龄在四十岁以上的客户有多少逾期的？
+2025-11-24 13:55:18,267 - text2sql_module.text2sql_processor - INFO - 处理查询 [cli_session_20251124_135510]: 年龄在四十岁以上的客户有多少逾期的？
+2025-11-24 13:55:18,732 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 13:55:18,733 - text2sql_module.text2sql_processor - INFO - 将用户历史记录作为上下文提示词传递给大模型: 
+                        上下文信息：
+                        历史问题 1: 年龄在四十岁以上的客户有多少逾期的？
+                 ...
+2025-11-24 13:55:22,344 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 13:55:22,346 - text2sql_module.text2sql_processor - INFO - 生成的SQL: SELECT COUNT(*) AS overdue_customer_count FROM customer_info ci INNER JOIN loan_business lb ON ci.CUST_NO = lb.CUST_NO WHERE TIMESTAMPDIFF(YEAR, STR_TO_DATE(ci.BIRTH_DT, '%Y%m%d'), CURDATE()) > 40 AND lb.LN_STATUS = '02'
+2025-11-24 13:55:22,349 - text2sql_module.text2sql_processor - INFO - SQL执行成功，返回1行结果
+2025-11-24 13:55:22,714 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 13:55:22,718 - text2sql_module.text2sql_processor - INFO - 查询处理成功，返回1行结果
+2025-11-24 13:55:22,721 - __main__ - INFO - 根据查询结果，年龄在四十岁以上的客户中，有4人存在逾期情况。,查询成功完成，已显示解释结果
+2025-11-24 13:55:29,757 - base_agent.simple_agent_manager - INFO - 处理查询: 给出这四人的名字
+2025-11-24 13:55:34,726 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 13:55:34,728 - base_agent.simple_agent_manager - INFO - 解析意图成功: data_retrieval
+2025-11-24 13:55:34,729 - base_agent.simple_agent_manager - INFO - 使用Text2SQL处理数据查询: 给出这四人的名字
+2025-11-24 13:55:34,729 - text2sql_module.text2sql_processor - INFO - 处理查询 [cli_session_20251124_135510]: 给出这四人的名字
+2025-11-24 13:55:35,186 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 13:55:35,187 - text2sql_module.text2sql_processor - INFO - 将用户历史记录作为上下文提示词传递给大模型: 
+                        上下文信息：
+                        历史问题 1: 年龄在四十岁以上的客户有多少逾期的？
+历史问题 2: 给出这四人的名字
+...
+2025-11-24 13:55:38,908 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 13:55:38,910 - text2sql_module.text2sql_processor - INFO - 生成的SQL: SELECT customer_info.CUST_NAM FROM customer_info INNER JOIN loan_business ON customer_info.CUST_NO = loan_business.CUST_NO WHERE TIMESTAMPDIFF(YEAR, STR_TO_DATE(customer_info.BIRTH_DT, '%Y%m%d'), CURDATE()) > 40 AND loan_business.LN_STATUS = '02'
+2025-11-24 13:55:38,913 - text2sql_module.text2sql_processor - INFO - SQL执行成功，返回1行结果
+2025-11-24 13:55:39,472 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 13:55:39,474 - text2sql_module.text2sql_processor - INFO - 查询处理成功，返回1行结果
+2025-11-24 13:55:39,476 - __main__ - INFO - 根据查询结果，年龄在四十岁以上的客户中，有逾期的共有4人，他们的名字分别是：黄成、赵金凤、杨淑华、郑博。,查询成功完成，已显示解释结果
+2025-11-24 13:56:02,301 - base_agent.simple_agent_manager - INFO - 处理查询: 年龄在三十岁以上的客户有多少逾期的？
+2025-11-24 13:56:06,346 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 13:56:06,350 - base_agent.simple_agent_manager - INFO - 解析意图成功: data_count
+2025-11-24 13:56:06,351 - base_agent.simple_agent_manager - INFO - 使用Text2SQL处理数据查询: 年龄在三十岁以上的客户有多少逾期的？
+2025-11-24 13:56:06,352 - text2sql_module.text2sql_processor - INFO - 处理查询 [cli_session_20251124_135510]: 年龄在三十岁以上的客户有多少逾期的？
+2025-11-24 13:56:06,737 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 13:56:06,739 - text2sql_module.text2sql_processor - INFO - 将用户历史记录作为上下文提示词传递给大模型: 
+                        上下文信息：
+                        历史问题 1: 年龄在四十岁以上的客户有多少逾期的？
+历史问题 2: 给出这四人的名字
+...
+2025-11-24 13:56:10,287 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 13:56:10,290 - text2sql_module.text2sql_processor - INFO - 生成的SQL: SELECT COUNT(*) AS overdue_customer_count FROM customer_info ci INNER JOIN loan_business lb ON ci.CUST_NO = lb.CUST_NO WHERE TIMESTAMPDIFF(YEAR, STR_TO_DATE(ci.BIRTH_DT, '%Y%m%d'), CURDATE()) > 30 AND lb.LN_STATUS = '02';
+2025-11-24 13:56:10,293 - text2sql_module.text2sql_processor - INFO - SQL执行成功，返回1行结果
+2025-11-24 13:56:10,746 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 13:56:10,747 - text2sql_module.text2sql_processor - INFO - 查询处理成功，返回1行结果
+2025-11-24 13:56:10,749 - __main__ - INFO - 根据查询结果，年龄在三十岁以上的客户中，有5人存在逾期情况。,查询成功完成，已显示解释结果
+2025-11-24 13:56:40,229 - base_agent.simple_agent_manager - INFO - 处理查询: 给出这些人的具体信息
+2025-11-24 13:56:46,467 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 13:56:46,468 - base_agent.simple_agent_manager - INFO - 解析意图成功: data_retrieval
+2025-11-24 13:56:46,468 - base_agent.simple_agent_manager - INFO - 使用Text2SQL处理数据查询: 给出这些人的具体信息
+2025-11-24 13:56:46,469 - text2sql_module.text2sql_processor - INFO - 处理查询 [cli_session_20251124_135510]: 给出这些人的具体信息
+2025-11-24 13:56:46,954 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 13:56:46,958 - text2sql_module.text2sql_processor - INFO - 将用户历史记录作为上下文提示词传递给大模型: 
+                        上下文信息：
+                        历史问题 1: 给出这四人的名字
+历史问题 2: 年龄在三十岁以上的客户有多少逾期的？
+...
+2025-11-24 13:56:50,752 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 13:56:50,757 - text2sql_module.text2sql_processor - INFO - 生成的SQL: SELECT customer_info.* FROM customer_info INNER JOIN loan_business ON customer_info.CUST_NO = loan_business.CUST_NO WHERE TIMESTAMPDIFF(YEAR, STR_TO_DATE(customer_info.BIRTH_DT, '%Y%m%d'), CURDATE()) > 30 AND loan_business.LN_STATUS = '02'
+2025-11-24 13:56:50,762 - text2sql_module.text2sql_processor - INFO - SQL执行成功，返回1行结果
+2025-11-24 13:56:52,519 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 13:56:52,524 - text2sql_module.text2sql_processor - INFO - 查询处理成功，返回1行结果
+2025-11-24 13:56:52,528 - __main__ - INFO - 根据查询结果，年龄在三十岁以上的客户中，有1行数据存在逾期情况。以下是这些客户的详细信息：
+
+1. **客户编号**：C6382141273297107061  
+   **姓名**：黄成  
+   **身份证号**：430426********2698  
+   **出生日期**：1978年1月18日  
+   **联系方式**：18*****7304  
+   **地址**：新疆维吾尔自治区磊市丰都李路D座 548281  
+
+其他客户虽然年龄超过30岁，但未显示逾期记录。,查询成功完成，已显示解释结果
+2025-11-24 14:01:51,108 - logger_set - INFO - 日志系统初始化完成，将记录到myagent.log文件
+2025-11-24 14:01:51,108 - __main__ - INFO - 使用封装的日志系统初始化完成
+2025-11-24 14:01:51,109 - base_agent.simple_agent_manager - INFO - 创建新会话: cli_session_20251124_140151
+2025-11-24 14:01:56,744 - base_agent.simple_agent_manager - INFO - 处理查询: 年龄在三十岁以上的客户有多少逾期的？
+2025-11-24 14:01:57,050 - utils.llm_client - INFO - LLM客户端初始化完成，模型: qwen-plus
+2025-11-24 14:01:57,050 - utils.llm_client - INFO - 使用.env文件配置
+2025-11-24 14:02:02,295 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 14:02:02,301 - base_agent.simple_agent_manager - INFO - 解析意图成功: data_count
+2025-11-24 14:02:02,302 - base_agent.simple_agent_manager - INFO - 使用Text2SQL处理数据查询: 年龄在三十岁以上的客户有多少逾期的？
+2025-11-24 14:02:02,302 - text2sql_module.text2sql_processor - INFO - 处理查询 [cli_session_20251124_140151]: 年龄在三十岁以上的客户有多少逾期的？
+2025-11-24 14:02:02,795 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 14:02:02,797 - text2sql_module.text2sql_processor - INFO - 将用户历史记录作为上下文提示词传递给大模型: 
+                        上下文信息：
+                        历史问题 1: 年龄在三十岁以上的客户有多少逾期的？
+                 ...
+2025-11-24 14:02:07,050 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 14:02:07,052 - text2sql_module.text2sql_processor - INFO - 生成的SQL: SELECT COUNT(*) AS overdue_customer_count FROM customer_info WHERE YEAR(CURDATE()) - YEAR(BIRTH_DT) > 30 AND CUST_NO IN (SELECT CUST_NO FROM loan_business WHERE LN_STATUS = '02')
+2025-11-24 14:02:07,054 - text2sql_module.text2sql_processor - INFO - SQL执行成功，返回1行结果
+2025-11-24 14:02:07,460 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 14:02:07,461 - text2sql_module.text2sql_processor - INFO - 查询处理成功，返回1行结果
+2025-11-24 14:02:07,463 - __main__ - INFO - 根据查询结果，年龄在三十岁以上的客户中，有5位存在逾期情况。,查询成功完成，已显示解释结果
+2025-11-24 14:02:31,389 - base_agent.simple_agent_manager - INFO - 处理查询: 这五位的电话号码是多少
+2025-11-24 14:02:36,502 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 14:02:36,503 - base_agent.simple_agent_manager - INFO - 解析意图成功: data_retrieval
+2025-11-24 14:02:36,503 - base_agent.simple_agent_manager - INFO - 使用Text2SQL处理数据查询: 这五位的电话号码是多少
+2025-11-24 14:02:36,503 - text2sql_module.text2sql_processor - INFO - 处理查询 [cli_session_20251124_140151]: 这五位的电话号码是多少
+2025-11-24 14:02:36,938 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 14:02:36,939 - text2sql_module.text2sql_processor - INFO - 将用户历史记录作为上下文提示词传递给大模型: 
+                        上下文信息：
+                        历史问题 1: 年龄在三十岁以上的客户有多少逾期的？
+历史问题 2: 这五位的电话号码是...
+2025-11-24 14:02:42,502 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 14:02:42,504 - text2sql_module.text2sql_processor - INFO - 生成的SQL: SELECT customer_info.MOBILE_N FROM customer_info WHERE customer_info.CUST_NO IN ('C1024679213467600282', 'C1126124671950375198', 'C1178779231191697253', 'C1740778069171352050', 'C6382141273297107061')
+2025-11-24 14:02:42,506 - text2sql_module.text2sql_processor - INFO - SQL执行成功，返回1行结果
+2025-11-24 14:02:43,256 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 14:02:43,260 - text2sql_module.text2sql_processor - INFO - 查询处理成功，返回1行结果
+2025-11-24 14:02:43,261 - __main__ - INFO - 这五位的电话号码分别是：  
+17*****4241  
+18*****4993  
+13*****3068  
+18*****8994  
+18*****7304,查询成功完成，已显示解释结果
+2025-11-24 14:05:16,502 - logger_set - INFO - 日志系统初始化完成，将记录到myagent.log文件
+2025-11-24 14:05:16,502 - __main__ - INFO - 使用封装的日志系统初始化完成
+2025-11-24 14:05:16,502 - base_agent.simple_agent_manager - INFO - 创建新会话: cli_session_20251124_140516
+2025-11-24 14:05:19,984 - base_agent.simple_agent_manager - INFO - 处理查询: 年龄在三十岁以上的客户有多少逾期的？
+2025-11-24 14:05:20,288 - utils.llm_client - INFO - LLM客户端初始化完成，模型: qwen-plus
+2025-11-24 14:05:20,289 - utils.llm_client - INFO - 使用.env文件配置
+2025-11-24 14:05:25,025 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 14:05:25,036 - base_agent.simple_agent_manager - INFO - 解析意图成功: data_count
+2025-11-24 14:05:25,036 - base_agent.simple_agent_manager - INFO - 使用Text2SQL处理数据查询: 年龄在三十岁以上的客户有多少逾期的？
+2025-11-24 14:05:25,037 - text2sql_module.text2sql_processor - INFO - 处理查询 [cli_session_20251124_140516]: 年龄在三十岁以上的客户有多少逾期的？
+2025-11-24 14:05:25,777 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 14:05:25,781 - text2sql_module.text2sql_processor - INFO - 将用户历史记录作为上下文提示词传递给大模型: 
+                        上下文信息：
+                        历史问题 1: 年龄在三十岁以上的客户有多少逾期的？
+                 ...
+2025-11-24 14:05:44,052 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 14:05:44,056 - text2sql_module.text2sql_processor - INFO - 生成的SQL: SELECT COUNT(*) AS overdue_count FROM customer_info c INNER JOIN loan_business l ON c.CUST_NO = l.CUST_NO WHERE (2023 - CAST(SUBSTR(c.BIRTH_DT, 1, 4) AS UNSIGNED)) > 30 AND l.OVERDUE_DAYS > 0;
+2025-11-24 14:05:44,061 - text2sql_module.text2sql_processor - INFO - SQL执行成功，返回1行结果
+2025-11-24 14:05:44,782 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 14:05:44,787 - text2sql_module.text2sql_processor - INFO - 查询处理成功，返回1行结果
+2025-11-24 14:05:44,789 - __main__ - INFO - 年龄在三十岁以上的客户中，有5位存在逾期情况。,查询成功完成，已显示解释结果
+2025-11-24 14:05:51,924 - base_agent.simple_agent_manager - INFO - 处理查询: 给出这些人的具体信息
+2025-11-24 14:05:58,177 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 14:05:58,180 - base_agent.simple_agent_manager - INFO - 解析意图成功: data_retrieval
+2025-11-24 14:05:58,181 - base_agent.simple_agent_manager - INFO - 使用Text2SQL处理数据查询: 给出这些人的具体信息
+2025-11-24 14:05:58,182 - text2sql_module.text2sql_processor - INFO - 处理查询 [cli_session_20251124_140516]: 给出这些人的具体信息
+2025-11-24 14:05:58,800 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 14:05:58,805 - text2sql_module.text2sql_processor - INFO - 将用户历史记录作为上下文提示词传递给大模型: 
+                        上下文信息：
+                        历史问题 1: 年龄在三十岁以上的客户有多少逾期的？
+历史问题 2: 给出这些人的具体信...
+2025-11-24 14:06:18,533 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 14:06:18,539 - text2sql_module.text2sql_processor - INFO - 生成的SQL: SELECT ci.*, db.ACCT_NO, db.CUR_BAL, db.FIX_BAL, db.MTH_AVG_BAL, lb.DUE_BILL_NO, lb.LN_ACCT_NO, lb.LN_BAL, lb.CONT_AMT, lb.DISB_DT, lb.MATURITY_DT, lb.OVERDUE_DAYS, lb.MTH_DUE_AMT, pi.PROD_NAM, pi.EXP_YR_RATE 
+FROM customer_info ci
+INNER JOIN loan_business lb ON ci.CUST_NO = lb.CUST_NO
+INNER JOIN product_info pi ON lb.PROD_CD = pi.PROD_CD
+LEFT JOIN deposit_business db ON ci.CUST_NO = db.CUST_NO
+WHERE lb.OVERDUE_DAYS > 0 
+  AND (2025 - CAST(SUBSTR(ci.BIRTH_DT, 1, 4) AS UNSIGNED)) > 30
+2025-11-24 14:06:18,543 - text2sql_module.text2sql_processor - INFO - SQL执行成功，返回1行结果
+2025-11-24 14:07:05,721 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 14:07:05,723 - text2sql_module.text2sql_processor - INFO - 查询处理成功，返回1行结果
+2025-11-24 14:07:05,725 - __main__ - INFO - 根据查询结果，年龄在三十岁以上的逾期客户共有5位，以下是他们的详细信息：
+
+---
+
+### **1. 黄成**
+- **客户编号**: C6382141273297107061
+- **性别**: 男
+- **出生日期**: 1978年1月18日（现年约47岁）
+- **身份证号**: 430426********2698
+- **联系电话**: 18*****7304
+- **住址**: 新疆维吾尔自治区磊市丰都李路D座 548281
+- **贷款信息**:
+  - 贷款账号: LN20241811254162191974
+  - 贷款余额: 332,151.84元
+  - 合同金额: 708,436.57元
+  - 放款日期: 2025年3月23日
+  - 到期日期: 2052年3月20日
+  - **逾期天数**: 93天
+  - 本月应还: 1,660.76元
+  - 贷款产品: 个人消费贷款（年利率6.8%）
+- **存款账户**:
+  - 账号1: 6222020856214164793，活期余额0.00元，定期余额996,595.87元
+  - 账号2: 6222026062420898992，活期余额0.00元，定期余额572,694.86元
+
+---
+
+### **2. 赵金凤**
+- **客户编号**: C2483347477109433712
+- **性别**: 女
+- **出生日期**: 1979年10月31日（现年约45岁）
+- **身份证号**: 513426********5454
+- **联系电话**: 15*****7622
+- **住址**: 新疆维吾尔自治区鹏市合川韩街r座 447710
+- **贷款信息**:
+  - 贷款账号: LN20242638681038605753
+  - 贷款余额: 835,330.77元
+  - 合同金额: 1,342,748.79元
+  - 放款日期: 2024年2月9日
+  - 到期日期: 2030年3月28日
+  - **逾期天数**: 163天
+  - 本月应还: 4,176.65元
+  - 贷款产品: 旧版消费贷（年利率7.2%）
+- **存款账户**:
+  - 账号1: 6222027832789280963，活期余额0.00元，定期余额775,321.90元
+  - 账号2: 6222028757568393494，活期余额0.00元，定期余额952,828.23元
+
+---
+
+### **3. 杨淑华**
+- **客户编号**: C8469233472095616891
+- **性别**: 男
+- **出生日期**: 1977年3月21日（现年约48岁）
+- **身份证号**: 211381********1823
+- **联系电话**: 17*****5059
+- **住址**: 青海省淮安县城东金街e座 318644
+- **贷款信息**:
+  - 贷款账号: LN20246035584324041928
+  - 贷款余额: 343,608.11元
+  - 合同金额: 859,030.64元
+  - 放款日期: 2025年8月12日
+  - 到期日期: 2048年10月9日
+  - **逾期天数**: 66天
+  - 本月应还: 1,718.04元
+  - 贷款产品: 旧版消费贷（年利率7.2%）
+- **存款账户**:
+  - 账号: 6222022458935373590，活期余额0.00元，定期余额669,134.57元
+
+---
+
+### **4. 田建华**
+- **客户编号**: C5978506504041139122
+- **性别**: 女
+- **出生日期**: 1988年9月14日（现年约36岁）
+- **证件号**: E90161060
+- **联系电话**: 15*****3527
+- **住址**: 安徽省潜江市朝阳潜江路o座 847359
+- **贷款信息**:
+  - 贷款账号: LN20247392700449046214
+  - 贷款余额: 13,261.26元
+  - 合同金额: 19,689.98元
+  - 放款日期: 2023年6月22日
+  - 到期日期: 2038年5月16日
+  - **逾期天数**: 82天
+  - 本月应还: 66.31元
+  - 贷款产品: 旧版消费贷（年利率7.2%）
+- **存款账户**:
+  - 账号1: 6222027331422836981，活期余额32,089.10元，定期余额0.00元
+  - 账号2: 6222028421223421834，活期余额0.00元，定期余额809,118.36元
+  - 账号3: 6222029058068716010，活期余额35,299.33元，定期余额0.00元
+
+---
+
+### **5. 郑博**
+- **客户编号**: C3252323796025610208
+- **性别**: 男
+- **出生日期**: 1981年11月4日（现年约43岁）
+- **证件号**: E32814819
+- **联系电话**: 17*****2293
+- **住址**: 福建省建市普陀刘街s座 717594
+- **贷款信息**:
+  - 贷款账号: LN20247527944550419359
+  - 贷款余额: 633,099.30元
+  - 合同金额: 1,032,120.84元
+  - 放款日期: 2024年7月28日
+  - 到期日期: 2033年5月11日
+  - **逾期天数**: 3天
+  - 本月应还: 3,165.50元
+  - 贷款产品: 个人消费贷款（年利率6.8%）
+- **存款账户**:
+  - 账号1: 6222024253388215356，活期余额0.00元，定期余额362,020.24元
+  - 账号2: 6222028728175919296，活期余额0.00元，定期余额900,806.69元
+
+---
+
+以上为所有年龄超过30岁的逾期客户的完整信息。,查询成功完成，已显示解释结果
+2025-11-24 14:11:28,149 - base_agent.simple_agent_manager - INFO - 处理查询: 这些人中本月应还贷款最多的是哪个？
+2025-11-24 14:11:33,184 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 14:11:33,186 - base_agent.simple_agent_manager - INFO - 解析意图成功: data_ranking
+2025-11-24 14:11:33,187 - base_agent.simple_agent_manager - INFO - 使用Text2SQL处理数据查询: 这些人中本月应还贷款最多的是哪个？
+2025-11-24 14:11:33,188 - text2sql_module.text2sql_processor - INFO - 处理查询 [cli_session_20251124_140516]: 这些人中本月应还贷款最多的是哪个？
+2025-11-24 14:11:34,402 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 14:11:34,405 - text2sql_module.text2sql_processor - INFO - 将用户历史记录作为上下文提示词传递给大模型: 
+                        上下文信息：
+                        历史问题 1: 年龄在三十岁以上的客户有多少逾期的？
+历史问题 2: 给出这些人的具体信...
+2025-11-24 14:11:45,013 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 14:11:45,017 - text2sql_module.text2sql_processor - INFO - 生成的SQL: SELECT ci.CUST_NAM, lb.MTH_DUE_AMT 
+FROM customer_info ci
+INNER JOIN loan_business lb ON ci.CUST_NO = lb.CUST_NO
+WHERE lb.OVERDUE_DAYS > 0 
+  AND (2025 - CAST(SUBSTR(ci.BIRTH_DT, 1, 4) AS UNSIGNED)) > 30
+ORDER BY lb.MTH_DUE_AMT DESC
+LIMIT 1;
+2025-11-24 14:11:45,022 - text2sql_module.text2sql_processor - INFO - SQL执行成功，返回1行结果
+2025-11-24 14:11:46,339 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 14:11:46,341 - text2sql_module.text2sql_processor - INFO - 查询处理成功，返回1行结果
+2025-11-24 14:11:46,343 - __main__ - INFO - 在年龄三十岁以上的逾期客户中，本月应还贷款最多的是赵金凤，其本月应还金额为4176.65元。,查询成功完成，已显示解释结果
+2025-11-24 14:17:08,386 - base_agent.simple_agent_manager - INFO - 处理查询: 所有客户中使用美元存款的客户有多少人？
+2025-11-24 14:17:16,161 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 14:17:16,162 - base_agent.simple_agent_manager - INFO - 解析意图成功: data_count
+2025-11-24 14:17:16,163 - base_agent.simple_agent_manager - INFO - 使用Text2SQL处理数据查询: 所有客户中使用美元存款的客户有多少人？
+2025-11-24 14:17:16,163 - text2sql_module.text2sql_processor - INFO - 处理查询 [cli_session_20251124_140516]: 所有客户中使用美元存款的客户有多少人？
+2025-11-24 14:17:17,057 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 14:17:17,059 - text2sql_module.text2sql_processor - INFO - 将用户历史记录作为上下文提示词传递给大模型: 
+                        上下文信息：
+                        历史问题 1: 给出这些人的具体信息
+历史问题 2: 这些人中本月应还贷款最多的是哪个？...
+2025-11-24 14:17:20,911 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 14:17:20,913 - text2sql_module.text2sql_processor - INFO - 生成的SQL: SELECT COUNT(DISTINCT CUST_NO) AS customer_count FROM deposit_business WHERE CCY_CD = 'USD';
+2025-11-24 14:17:20,917 - text2sql_module.text2sql_processor - INFO - SQL执行成功，返回1行结果
+2025-11-24 14:17:21,574 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 14:17:21,575 - text2sql_module.text2sql_processor - INFO - 查询处理成功，返回1行结果
+2025-11-24 14:17:21,577 - __main__ - INFO - 所有客户中使用美元存款的客户共有23人。,查询成功完成，已显示解释结果
+2025-11-24 14:18:02,185 - base_agent.simple_agent_manager - INFO - 处理查询: 除了美元还有哪些货币类型？
+2025-11-24 14:18:06,128 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 14:18:06,129 - base_agent.simple_agent_manager - INFO - 解析意图成功: data_retrieval
+2025-11-24 14:18:06,129 - base_agent.simple_agent_manager - INFO - 使用Text2SQL处理数据查询: 除了美元还有哪些货币类型？
+2025-11-24 14:18:06,129 - text2sql_module.text2sql_processor - INFO - 处理查询 [cli_session_20251124_140516]: 除了美元还有哪些货币类型？
+2025-11-24 14:18:07,128 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 14:18:07,129 - text2sql_module.text2sql_processor - INFO - 将用户历史记录作为上下文提示词传递给大模型: 
+                        上下文信息：
+                        历史问题 1: 这些人中本月应还贷款最多的是哪个？
+历史问题 2: 所有客户中使用美元存...
+2025-11-24 14:18:16,290 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 14:18:16,296 - text2sql_module.text2sql_processor - INFO - 生成的SQL: SELECT DISTINCT CCY_CD FROM deposit_business WHERE CCY_CD != 'USD';
+2025-11-24 14:18:16,301 - text2sql_module.text2sql_processor - INFO - SQL执行成功，返回1行结果
+2025-11-24 14:18:17,387 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 14:18:17,390 - text2sql_module.text2sql_processor - INFO - 查询处理成功，返回1行结果
+2025-11-24 14:18:17,394 - __main__ - INFO - 除了美元存款外，客户还使用了以下货币类型：CNY（人民币）和 EUR（欧元）。,查询成功完成，已显示解释结果
+2025-11-24 14:19:12,271 - base_agent.simple_agent_manager - INFO - 处理查询: 所有客户中哪位客户存款最多？
+2025-11-24 14:19:18,266 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 14:19:18,270 - base_agent.simple_agent_manager - INFO - 解析意图成功: data_ranking
+2025-11-24 14:19:18,271 - base_agent.simple_agent_manager - INFO - 使用Text2SQL处理数据查询: 所有客户中哪位客户存款最多？
+2025-11-24 14:19:18,272 - text2sql_module.text2sql_processor - INFO - 处理查询 [cli_session_20251124_140516]: 所有客户中哪位客户存款最多？
+2025-11-24 14:19:19,358 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 14:19:19,360 - text2sql_module.text2sql_processor - INFO - 将用户历史记录作为上下文提示词传递给大模型: 
+                        上下文信息：
+                        历史问题 1: 所有客户中使用美元存款的客户有多少人？
+历史问题 2: 除了美元还有哪些...
+2025-11-24 14:19:26,241 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 14:19:26,247 - text2sql_module.text2sql_processor - INFO - 生成的SQL: SELECT ci.CUST_NO, ci.CUST_NAM, (db.CUR_BAL + db.FIX_BAL) AS total_deposit FROM customer_info ci INNER JOIN deposit_business db ON ci.CUST_NO = db.CUST_NO ORDER BY total_deposit DESC LIMIT 1;
+2025-11-24 14:19:26,249 - text2sql_module.text2sql_processor - INFO - SQL执行成功，返回1行结果
+2025-11-24 14:19:27,803 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 14:19:27,808 - text2sql_module.text2sql_processor - INFO - 查询处理成功，返回1行结果
+2025-11-24 14:19:27,810 - __main__ - INFO - 存款最多的客户是黄成（客户号：C6382141273297107061），其存款总额为996,595.87元。,查询成功完成，已显示解释结果
+2025-11-24 14:44:45,279 - logger_set - INFO - 日志系统初始化完成，将记录到myagent.log文件
+2025-11-24 14:44:45,279 - __main__ - INFO - 使用封装的日志系统初始化完成
+2025-11-24 14:44:45,279 - base_agent.simple_agent_manager - INFO - 创建新会话: cli_session_20251124_144445
+2025-11-24 14:44:51,755 - base_agent.simple_agent_manager - INFO - 处理查询: 所有客户中哪位客户存款最多？
+2025-11-24 14:44:52,061 - utils.llm_client - INFO - LLM客户端初始化完成，模型: qwen-plus
+2025-11-24 14:44:52,062 - utils.llm_client - INFO - 使用.env文件配置
+2025-11-24 14:44:55,520 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 14:44:55,531 - base_agent.simple_agent_manager - INFO - 解析意图成功: data_ranking
+2025-11-24 14:44:55,531 - base_agent.simple_agent_manager - INFO - 使用Text2SQL处理数据查询: 所有客户中哪位客户存款最多？
+2025-11-24 14:44:55,532 - text2sql_module.text2sql_processor - INFO - 处理查询 [cli_session_20251124_144445]: 所有客户中哪位客户存款最多？
+2025-11-24 14:44:56,183 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 14:44:56,188 - text2sql_module.text2sql_processor - INFO - 将用户历史记录作为上下文提示词传递给大模型: 
+                        上下文信息：
+                        历史问题 1: 所有客户中哪位客户存款最多？
+                     ...
+2025-11-24 14:45:07,595 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 14:45:07,596 - text2sql_module.text2sql_processor - INFO - 生成的SQL: SELECT ci.CUST_NO, ci.CUST_NAM, SUM(CASE WHEN db.CCY_CD = 'CNY' THEN db.CUR_BAL + db.FIX_BAL WHEN db.CCY_CD = 'USD' THEN (db.CUR_BAL + db.FIX_BAL) * 7 WHEN db.CCY_CD = 'EUR' THEN (db.CUR_BAL + db.FIX_BAL) * 7 / 0.9 ELSE 0 END) AS total_deposit_cny 
+FROM customer_info ci
+INNER JOIN deposit_business db ON ci.CUST_NO = db.CUST_NO
+GROUP BY ci.CUST_NO, ci.CUST_NAM
+ORDER BY total_deposit_cny DESC
+LIMIT 1;
+2025-11-24 14:45:07,604 - text2sql_module.text2sql_processor - ERROR - SQL优化失败: Expected a Runnable, callable or dict.Instead got an unsupported type: <class 'langchain_core.prompt_values.StringPromptValue'>
+2025-11-24 14:45:07,609 - text2sql_module.text2sql_processor - INFO - SQL执行成功，返回1行结果
+2025-11-24 14:45:09,644 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 14:45:09,648 - text2sql_module.text2sql_processor - INFO - 查询处理成功，返回1行结果
+2025-11-24 14:45:09,651 - __main__ - INFO - 所有客户中存款最多的客户是赵金凤（客户号：C2483347477109433712），其存款总额折合人民币约为13,441,167.68元。,查询成功完成，已显示解释结果
+2025-11-24 14:53:13,207 - base_agent.simple_agent_manager - INFO - 处理查询: 赵金凤有几个账户，请给出账户号
+2025-11-24 14:53:23,910 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 14:53:23,910 - base_agent.simple_agent_manager - INFO - 解析意图成功: data_count
+2025-11-24 14:53:23,912 - base_agent.simple_agent_manager - INFO - 使用Text2SQL处理数据查询: 赵金凤有几个账户，请给出账户号
+2025-11-24 14:53:23,912 - text2sql_module.text2sql_processor - INFO - 处理查询 [cli_session_20251124_144445]: 赵金凤有几个账户，请给出账户号
+2025-11-24 14:53:24,688 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 14:53:24,693 - text2sql_module.text2sql_processor - INFO - 将用户历史记录作为上下文提示词传递给大模型: 
+                        上下文信息：
+                        历史问题 1: 所有客户中哪位客户存款最多？
+历史问题 2: 赵金凤有几个账户，请给出账...
+2025-11-24 14:53:31,791 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 14:53:31,793 - text2sql_module.text2sql_processor - INFO - 生成的SQL: SELECT COUNT(*) AS account_count, GROUP_CONCAT(ACCT_NO) AS account_numbers FROM deposit_business WHERE CUST_NO = (SELECT CUST_NO FROM customer_info WHERE CUST_NAM = '赵金凤');
+2025-11-24 14:53:31,799 - text2sql_module.text2sql_processor - ERROR - SQL优化失败: Expected a Runnable, callable or dict.Instead got an unsupported type: <class 'langchain_core.prompt_values.StringPromptValue'>
+2025-11-24 14:53:31,804 - text2sql_module.text2sql_processor - INFO - SQL执行成功，返回1行结果
+2025-11-24 14:53:33,555 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 14:53:33,559 - text2sql_module.text2sql_processor - INFO - 查询处理成功，返回1行结果
+2025-11-24 14:53:33,563 - __main__ - INFO - 赵金凤有2个账户，账户号分别为：6222027832789280963 和 6222028757568393494。,查询成功完成，已显示解释结果
+2025-11-24 14:59:07,147 - base_agent.simple_agent_manager - INFO - 处理查询: 李林的一共有多少存款？
+2025-11-24 14:59:15,160 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 14:59:15,161 - base_agent.simple_agent_manager - INFO - 解析意图成功: data_count
+2025-11-24 14:59:15,161 - base_agent.simple_agent_manager - INFO - 使用Text2SQL处理数据查询: 李林的一共有多少存款？
+2025-11-24 14:59:15,162 - text2sql_module.text2sql_processor - INFO - 处理查询 [cli_session_20251124_144445]: 李林的一共有多少存款？
+2025-11-24 14:59:17,625 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 14:59:17,629 - text2sql_module.text2sql_processor - INFO - 将用户历史记录作为上下文提示词传递给大模型: 
+                        上下文信息：
+                        历史问题 1: 所有客户中哪位客户存款最多？
+历史问题 2: 赵金凤有几个账户，请给出账...
+2025-11-24 14:59:29,422 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 14:59:29,423 - text2sql_module.text2sql_processor - INFO - 生成的SQL: SELECT SUM(d.CUR_BAL + d.FIX_BAL) AS total_deposit_cny
+FROM deposit_business d
+INNER JOIN customer_info c ON d.CUST_NO = c.CUST_NO
+WHERE c.CUST_NAM = '李林';
+2025-11-24 14:59:29,430 - text2sql_module.text2sql_processor - ERROR - SQL优化失败: Expected a Runnable, callable or dict.Instead got an unsupported type: <class 'langchain_core.prompt_values.StringPromptValue'>
+2025-11-24 14:59:29,432 - text2sql_module.text2sql_processor - INFO - SQL执行成功，返回1行结果
+2025-11-24 14:59:30,174 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 14:59:30,179 - text2sql_module.text2sql_processor - INFO - 查询处理成功，返回1行结果
+2025-11-24 14:59:30,184 - __main__ - INFO - 李林的存款总额为282,887.42元。,查询成功完成，已显示解释结果
+2025-11-24 15:01:44,598 - base_agent.simple_agent_manager - INFO - 处理查询: 客户C8821725552828636911有多少存款？
+2025-11-24 15:01:53,955 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 15:01:53,958 - base_agent.simple_agent_manager - INFO - 解析意图成功: data_retrieval
+2025-11-24 15:01:53,960 - base_agent.simple_agent_manager - INFO - 使用Text2SQL处理数据查询: 客户C8821725552828636911有多少存款？
+2025-11-24 15:01:53,961 - text2sql_module.text2sql_processor - INFO - 处理查询 [cli_session_20251124_144445]: 客户C8821725552828636911有多少存款？
+2025-11-24 15:01:54,898 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 15:01:54,901 - text2sql_module.text2sql_processor - INFO - 将用户历史记录作为上下文提示词传递给大模型: 
+                        上下文信息：
+                        历史问题 1: 赵金凤有几个账户，请给出账户号
+历史问题 2: 李林的一共有多少存款？
+...
+2025-11-24 15:02:05,200 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 15:02:05,203 - text2sql_module.text2sql_processor - INFO - 生成的SQL: SELECT SUM(CASE WHEN d.CCY_CD = 'CNY' THEN d.CUR_BAL + d.FIX_BAL WHEN d.CCY_CD = 'USD' THEN (d.CUR_BAL + d.FIX_BAL) * 7 WHEN d.CCY_CD = 'EUR' THEN (d.CUR_BAL + d.FIX_BAL) * 0.9 * 7 ELSE 0 END) AS total_deposit_cny FROM deposit_business d WHERE d.CUST_NO = 'C8821725552828636911';
+2025-11-24 15:02:05,218 - text2sql_module.text2sql_processor - ERROR - SQL优化失败: Expected a Runnable, callable or dict.Instead got an unsupported type: <class 'langchain_core.prompt_values.StringPromptValue'>
+2025-11-24 15:02:05,220 - text2sql_module.text2sql_processor - INFO - SQL执行成功，返回1行结果
+2025-11-24 15:02:07,512 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 15:02:07,514 - text2sql_module.text2sql_processor - INFO - 查询处理成功，返回1行结果
+2025-11-24 15:02:07,516 - __main__ - INFO - 客户C8821725552828636911的存款总额为3,400,570.94元人民币（已折算）。,查询成功完成，已显示解释结果
+2025-11-24 15:14:51,038 - logger_set - INFO - 日志系统初始化完成，将记录到myagent.log文件
+2025-11-24 15:14:51,039 - __main__ - INFO - 使用封装的日志系统初始化完成
+2025-11-24 15:14:51,039 - base_agent.simple_agent_manager - INFO - 创建新会话: cli_session_20251124_151451
+2025-11-24 15:14:53,436 - base_agent.simple_agent_manager - INFO - 处理查询: 客户C8821725552828636911有多少存款？
+2025-11-24 15:14:53,734 - utils.llm_client - INFO - LLM客户端初始化完成，模型: qwen-plus
+2025-11-24 15:14:53,734 - utils.llm_client - INFO - 使用.env文件配置
+2025-11-24 15:15:02,957 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 15:15:02,964 - base_agent.simple_agent_manager - INFO - 解析意图成功: data_retrieval
+2025-11-24 15:15:02,964 - base_agent.simple_agent_manager - INFO - 使用Text2SQL处理数据查询: 客户C8821725552828636911有多少存款？
+2025-11-24 15:15:02,965 - text2sql_module.text2sql_processor - INFO - 处理查询 [cli_session_20251124_151451]: 客户C8821725552828636911有多少存款？
+2025-11-24 15:15:03,757 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 15:15:03,763 - text2sql_module.text2sql_processor - INFO - 将用户历史记录作为上下文提示词传递给大模型: 
+                        上下文信息：
+                        历史问题 1: 客户C8821725552828636911有多少存款？
+       ...
+2025-11-24 15:15:09,330 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 15:15:09,331 - text2sql_module.text2sql_processor - INFO - 生成的SQL: SELECT SUM(CUR_BAL + FIX_BAL) AS total_deposit FROM deposit_business WHERE CUST_NO = 'C8821725552828636911';
+2025-11-24 15:15:09,338 - text2sql_module.text2sql_processor - ERROR - SQL优化失败: Expected a Runnable, callable or dict.Instead got an unsupported type: <class 'langchain_core.prompt_values.StringPromptValue'>
+2025-11-24 15:15:09,340 - text2sql_module.text2sql_processor - INFO - SQL执行成功，返回1行结果
+2025-11-24 15:15:10,676 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 15:15:10,677 - text2sql_module.text2sql_processor - INFO - 查询处理成功，返回1行结果
+2025-11-24 15:15:10,678 - __main__ - INFO - 客户C8821725552828636911的存款总额为1,218,259.32元人民币。,查询成功完成，已显示解释结果
+2025-11-24 15:18:43,831 - logger_set - INFO - 日志系统初始化完成，将记录到myagent.log文件
+2025-11-24 15:18:43,831 - __main__ - INFO - 使用封装的日志系统初始化完成
+2025-11-24 15:18:43,831 - base_agent.simple_agent_manager - INFO - 创建新会话: cli_session_20251124_151843
+2025-11-24 15:18:47,841 - base_agent.simple_agent_manager - INFO - 处理查询: 客户C8821725552828636911有多少存款？
+2025-11-24 15:18:48,140 - utils.llm_client - INFO - LLM客户端初始化完成，模型: qwen-plus
+2025-11-24 15:18:48,140 - utils.llm_client - INFO - 使用.env文件配置
+2025-11-24 15:18:54,221 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 15:18:54,248 - base_agent.simple_agent_manager - INFO - 解析意图成功: data_retrieval
+2025-11-24 15:18:54,248 - base_agent.simple_agent_manager - INFO - 使用Text2SQL处理数据查询: 客户C8821725552828636911有多少存款？
+2025-11-24 15:18:54,249 - text2sql_module.text2sql_processor - INFO - 处理查询 [cli_session_20251124_151843]: 客户C8821725552828636911有多少存款？
+2025-11-24 15:18:55,211 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 15:18:55,217 - text2sql_module.text2sql_processor - INFO - 将用户历史记录作为上下文提示词传递给大模型: 
+                        上下文信息：
+                        历史问题 1: 客户C8821725552828636911有多少存款？
+       ...
+2025-11-24 15:19:08,877 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 15:19:08,879 - text2sql_module.text2sql_processor - INFO - 生成的SQL: SELECT SUM(CASE WHEN CCY_CD = 'CNY' THEN CUR_BAL + FIX_BAL WHEN CCY_CD = 'USD' THEN (CUR_BAL + FIX_BAL) * 7 ELSE (CUR_BAL + FIX_BAL) * 7 / 0.9 END) AS total_deposit_cny FROM deposit_business WHERE CUST_NO = 'C8821725552828636911';
+2025-11-24 15:19:13,996 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 15:19:13,997 - text2sql_module.text2sql_processor - INFO - 优化后的SQL: SELECT 
+    COALESCE(SUM(
+        CASE 
+            WHEN db.CCY_CD = 'CNY' THEN db.CUR_BAL + db.FIX_BAL
+            WHEN db.CCY_CD = 'USD' THEN (db.CUR_BAL + db.FIX_BAL) * 7
+            WHEN db.CCY_CD = 'EUR' THEN (db.CUR_BAL + db.FIX_BAL) * 7 / 0.9
+            ELSE 0 
+        END
+    ), 0) AS total_deposit_cny
+FROM 
+    deposit_business db
+INNER JOIN 
+    customer_info ci 
+    ON db.CUST_NO = ci.CUST_NO
+WHERE 
+    db.CUST_NO = 'C8821725552828636911'
+    AND db.ACCT_STATUS NOT IN ('9') 
+    AND ci.CUST_STATUS NOT IN ('1', '9');
+2025-11-24 15:19:13,999 - text2sql_module.text2sql_processor - INFO - SQL执行成功，返回1行结果
+2025-11-24 15:19:17,126 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 15:19:17,127 - text2sql_module.text2sql_processor - INFO - 查询处理成功，返回1行结果
+2025-11-24 15:19:17,129 - __main__ - INFO - 客户C8821725552828636911的存款总额为0.00元人民币。  
+根据查询条件，该客户名下无有效存款账户（或账户余额为零），因此总存款金额为0。,查询成功完成，已显示解释结果
+2025-11-24 15:21:49,463 - logger_set - INFO - 日志系统初始化完成，将记录到myagent.log文件
+2025-11-24 15:21:49,464 - __main__ - INFO - 使用封装的日志系统初始化完成
+2025-11-24 15:21:49,464 - base_agent.simple_agent_manager - INFO - 创建新会话: cli_session_20251124_152149
+2025-11-24 15:21:52,575 - base_agent.simple_agent_manager - INFO - 处理查询: 客户C8821725552828636911有多少存款？
+2025-11-24 15:21:52,878 - utils.llm_client - INFO - LLM客户端初始化完成，模型: qwen-plus
+2025-11-24 15:21:52,878 - utils.llm_client - INFO - 使用.env文件配置
+2025-11-24 15:21:58,882 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 15:21:58,889 - base_agent.simple_agent_manager - INFO - 解析意图成功: data_retrieval
+2025-11-24 15:21:58,889 - base_agent.simple_agent_manager - INFO - 使用Text2SQL处理数据查询: 客户C8821725552828636911有多少存款？
+2025-11-24 15:21:58,889 - text2sql_module.text2sql_processor - INFO - 处理查询 [cli_session_20251124_152149]: 客户C8821725552828636911有多少存款？
+2025-11-24 15:21:59,593 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 15:21:59,595 - text2sql_module.text2sql_processor - INFO - 将用户历史记录作为上下文提示词传递给大模型: 
+                        上下文信息：
+                        历史问题 1: 客户C8821725552828636911有多少存款？
+       ...
+2025-11-24 15:22:05,958 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 15:22:05,963 - text2sql_module.text2sql_processor - INFO - 生成的SQL: SELECT SUM(CUR_BAL + FIX_BAL) AS total_deposit FROM deposit_business WHERE CUST_NO = 'C8821725552828636911';
+2025-11-24 15:22:05,984 - text2sql_module.text2sql_processor - ERROR - SQL优化失败: Expected a Runnable, callable or dict.Instead got an unsupported type: <class 'langchain_core.prompt_values.StringPromptValue'>
+2025-11-24 15:22:05,989 - text2sql_module.text2sql_processor - INFO - SQL执行成功，返回1行结果
+2025-11-24 15:22:07,173 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 15:22:07,175 - text2sql_module.text2sql_processor - INFO - 查询处理成功，返回1行结果
+2025-11-24 15:22:07,177 - __main__ - INFO - 客户C8821725552828636911的存款总额为1,218,259.32元。,查询成功完成，已显示解释结果
+2025-11-24 15:23:14,761 - logger_set - INFO - 日志系统初始化完成，将记录到myagent.log文件
+2025-11-24 15:23:14,762 - __main__ - INFO - 使用封装的日志系统初始化完成
+2025-11-24 15:23:14,762 - base_agent.simple_agent_manager - INFO - 创建新会话: cli_session_20251124_152314
+2025-11-24 15:23:16,099 - base_agent.simple_agent_manager - INFO - 处理查询: 客户C8821725552828636911有多少存款？
+2025-11-24 15:23:16,408 - utils.llm_client - INFO - LLM客户端初始化完成，模型: qwen-plus
+2025-11-24 15:23:16,409 - utils.llm_client - INFO - 使用.env文件配置
+2025-11-24 15:23:21,272 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 15:23:21,296 - base_agent.simple_agent_manager - INFO - 解析意图成功: data_retrieval
+2025-11-24 15:23:21,298 - base_agent.simple_agent_manager - INFO - 使用Text2SQL处理数据查询: 客户C8821725552828636911有多少存款？
+2025-11-24 15:23:21,298 - text2sql_module.text2sql_processor - INFO - 处理查询 [cli_session_20251124_152314]: 客户C8821725552828636911有多少存款？
+2025-11-24 15:23:22,136 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 15:23:22,140 - text2sql_module.text2sql_processor - INFO - 将用户历史记录作为上下文提示词传递给大模型: 
+                        上下文信息：
+                        历史问题 1: 客户C8821725552828636911有多少存款？
+       ...
+2025-11-24 15:23:35,150 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 15:23:35,157 - text2sql_module.text2sql_processor - INFO - 生成的SQL: SELECT SUM(CASE WHEN CCY_CD = 'CNY' THEN CUR_BAL + FIX_BAL WHEN CCY_CD = 'USD' THEN (CUR_BAL + FIX_BAL) * 7 ELSE (CUR_BAL + FIX_BAL) * 7 / 0.9 END) AS total_deposit_cny FROM deposit_business WHERE CUST_NO = 'C8821725552828636911';
+2025-11-24 15:23:41,716 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 15:23:41,719 - text2sql_module.text2sql_processor - INFO - 优化后的SQL: SELECT SUM(CASE WHEN CCY_CD = 'CNY' THEN CUR_BAL + FIX_BAL WHEN CCY_CD = 'USD' THEN (CUR_BAL + FIX_BAL) * 7 ELSE (CUR_BAL + FIX_BAL) * 7 / 0.9 END) AS total_deposit_cny FROM deposit_business WHERE CUST_NO = 'C8821725552828636911';
+2025-11-24 15:23:41,725 - text2sql_module.text2sql_processor - INFO - SQL执行成功，返回1行结果
+2025-11-24 15:23:43,314 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 15:23:43,318 - text2sql_module.text2sql_processor - INFO - 查询处理成功，返回1行结果
+2025-11-24 15:23:43,323 - __main__ - INFO - 客户C8821725552828636911的存款总额为4,009,056.15元人民币（已折算）。,查询成功完成，已显示解释结果
+2025-11-24 15:32:36,355 - logger_set - INFO - 日志系统初始化完成，将记录到myagent.log文件
+2025-11-24 15:32:36,355 - __main__ - INFO - 使用封装的日志系统初始化完成
+2025-11-24 15:32:36,356 - base_agent.simple_agent_manager - INFO - 创建新会话: cli_session_20251124_153236
+2025-11-24 15:32:58,376 - base_agent.simple_agent_manager - INFO - 处理查询: 客户C8821725552828636911有几个账户？列出账户名
+2025-11-24 15:32:58,677 - utils.llm_client - INFO - LLM客户端初始化完成，模型: qwen-plus
+2025-11-24 15:32:58,678 - utils.llm_client - INFO - 使用.env文件配置
+2025-11-24 15:33:06,012 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 15:33:06,035 - base_agent.simple_agent_manager - INFO - 解析意图成功: data_count
+2025-11-24 15:33:06,036 - base_agent.simple_agent_manager - INFO - 使用Text2SQL处理数据查询: 客户C8821725552828636911有几个账户？列出账户名
+2025-11-24 15:33:06,036 - text2sql_module.text2sql_processor - INFO - 处理查询 [cli_session_20251124_153236]: 客户C8821725552828636911有几个账户？列出账户名
+2025-11-24 15:33:07,213 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 15:33:07,215 - text2sql_module.text2sql_processor - INFO - 将用户历史记录作为上下文提示词传递给大模型: 
+                        上下文信息：
+                        历史问题 1: 客户C8821725552828636911有几个账户？列出账户名
+  ...
+2025-11-24 15:33:15,614 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 15:33:15,617 - text2sql_module.text2sql_processor - INFO - 生成的SQL: SELECT COUNT(*) AS account_count, GROUP_CONCAT(p.PROD_NAM) AS account_names FROM deposit_business d INNER JOIN product_info p ON d.PROD_CD = p.PROD_CD WHERE d.CUST_NO = 'C8821725552828636911';
+2025-11-24 15:33:16,774 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 15:33:16,778 - text2sql_module.text2sql_processor - WARNING - LLM验证结果解析失败，使用基础验证结果
+2025-11-24 15:33:19,379 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 15:33:19,380 - text2sql_module.text2sql_processor - INFO - 优化后的SQL: SELECT COUNT(*) AS account_count, GROUP_CONCAT(p.PROD_NAM) AS account_names FROM deposit_business d INNER JOIN product_info p ON d.PROD_CD = p.PROD_CD WHERE d.CUST_NO = 'C8821725552828636911';
+2025-11-24 15:33:21,329 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 15:33:21,330 - text2sql_module.text2sql_processor - WARNING - LLM验证结果解析失败，使用基础验证结果
+2025-11-24 15:33:21,332 - text2sql_module.text2sql_processor - INFO - SQL执行成功，返回1行结果
+2025-11-24 15:33:24,864 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 15:33:24,869 - text2sql_module.text2sql_processor - INFO - 查询处理成功，返回1行结果
+2025-11-24 15:33:24,873 - __main__ - INFO - 客户C8821725552828636911共有2个账户，账户名称分别为：1年定期存款、3年定期存款。,查询成功完成，已显示解释结果
+2025-11-24 15:37:56,595 - base_agent.simple_agent_manager - INFO - 处理查询: 客户C8821725552828636911有几个账户？列出账户号
+2025-11-24 15:38:03,309 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 15:38:03,310 - base_agent.simple_agent_manager - INFO - 解析意图成功: data_count
+2025-11-24 15:38:03,310 - base_agent.simple_agent_manager - INFO - 使用Text2SQL处理数据查询: 客户C8821725552828636911有几个账户？列出账户号
+2025-11-24 15:38:03,310 - text2sql_module.text2sql_processor - INFO - 处理查询 [cli_session_20251124_153236]: 客户C8821725552828636911有几个账户？列出账户号
+2025-11-24 15:38:04,329 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 15:38:04,331 - text2sql_module.text2sql_processor - INFO - 将用户历史记录作为上下文提示词传递给大模型: 
+                        上下文信息：
+                        历史问题 1: 客户C8821725552828636911有几个账户？列出账户名
+历史...
+2025-11-24 15:38:10,120 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 15:38:10,121 - text2sql_module.text2sql_processor - INFO - 生成的SQL: SELECT ACCT_NO FROM deposit_business WHERE CUST_NO = 'C8821725552828636911';
+2025-11-24 15:38:11,604 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 15:38:11,608 - text2sql_module.text2sql_processor - WARNING - LLM验证结果解析失败，使用基础验证结果
+2025-11-24 15:38:14,208 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 15:38:14,209 - text2sql_module.text2sql_processor - INFO - 优化后的SQL: SELECT ACCT_NO FROM deposit_business WHERE CUST_NO = 'C8821725552828636911';
+2025-11-24 15:38:15,085 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 15:38:15,089 - text2sql_module.text2sql_processor - WARNING - LLM验证结果解析失败，使用基础验证结果
+2025-11-24 15:38:15,094 - text2sql_module.text2sql_processor - INFO - SQL执行成功，返回1行结果
+2025-11-24 15:38:18,406 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 15:38:18,408 - text2sql_module.text2sql_processor - INFO - 查询处理成功，返回1行结果
+2025-11-24 15:38:18,409 - __main__ - INFO - 客户C8821725552828636911共有2个账户，账户号分别为：6222024692334560036 和 6222026114606812263。,查询成功完成，已显示解释结果
+2025-11-24 15:43:34,200 - logger_set - INFO - 日志系统初始化完成，将记录到myagent.log文件
+2025-11-24 15:43:34,200 - __main__ - INFO - 使用封装的日志系统初始化完成
+2025-11-24 15:43:34,200 - base_agent.simple_agent_manager - INFO - 创建新会话: cli_session_20251124_154334
+2025-11-24 15:43:36,688 - base_agent.simple_agent_manager - INFO - 处理查询: 客户C8821725552828636911有几个账户？列出账户号
+2025-11-24 15:43:36,982 - utils.llm_client - INFO - LLM客户端初始化完成，模型: qwen-plus
+2025-11-24 15:43:36,982 - utils.llm_client - INFO - 使用.env文件配置
+2025-11-24 15:43:45,324 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 15:43:45,331 - base_agent.simple_agent_manager - INFO - 解析意图成功: data_count
+2025-11-24 15:43:45,331 - base_agent.simple_agent_manager - INFO - 使用Text2SQL处理数据查询: 客户C8821725552828636911有几个账户？列出账户号
+2025-11-24 15:43:45,331 - text2sql_module.text2sql_processor - INFO - 处理查询 [cli_session_20251124_154334]: 客户C8821725552828636911有几个账户？列出账户号
+2025-11-24 15:43:46,318 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 15:43:46,320 - text2sql_module.text2sql_processor - INFO - 将用户历史记录作为上下文提示词传递给大模型: 
+                        上下文信息：
+                        历史问题 1: 客户C8821725552828636911有几个账户？列出账户号
+  ...
+2025-11-24 15:43:55,117 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 15:43:55,120 - text2sql_module.text2sql_processor - INFO - 生成的SQL: SELECT COUNT(*) AS account_count, GROUP_CONCAT(ACCT_NO) AS account_numbers FROM deposit_business WHERE CUST_NO = 'C8821725552828636911';
+2025-11-24 15:43:55,681 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 15:43:58,924 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 15:43:58,928 - text2sql_module.text2sql_processor - INFO - 优化后的SQL: SELECT COUNT(*) AS account_count, GROUP_CONCAT(ACCT_NO) AS account_numbers FROM deposit_business WHERE CUST_NO = 'C8821725552828636911';
+2025-11-24 15:44:00,006 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 15:44:00,010 - text2sql_module.text2sql_processor - INFO - SQL执行成功，返回1行结果
+2025-11-24 15:44:02,072 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 15:44:02,074 - text2sql_module.text2sql_processor - INFO - 查询处理成功，返回1行结果
+2025-11-24 15:44:02,078 - __main__ - INFO - 客户C8821725552828636911共有2个账户，账号分别为：6222024692334560036 和 6222026114606812263。,查询成功完成，已显示解释结果
+2025-11-24 15:45:50,819 - base_agent.simple_agent_manager - INFO - 处理查询: 客户C8821725552828636911最后交易日期是什么时间？
+2025-11-24 15:45:55,719 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 15:45:55,723 - base_agent.simple_agent_manager - INFO - 解析意图成功: data_retrieval
+2025-11-24 15:45:55,725 - base_agent.simple_agent_manager - INFO - 使用Text2SQL处理数据查询: 客户C8821725552828636911最后交易日期是什么时间？
+2025-11-24 15:45:55,726 - text2sql_module.text2sql_processor - INFO - 处理查询 [cli_session_20251124_154334]: 客户C8821725552828636911最后交易日期是什么时间？
+2025-11-24 15:45:57,310 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 15:45:57,314 - text2sql_module.text2sql_processor - INFO - 将用户历史记录作为上下文提示词传递给大模型: 
+                        上下文信息：
+                        历史问题 1: 客户C8821725552828636911有几个账户？列出账户号
+历史...
+2025-11-24 15:46:04,763 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 15:46:04,765 - text2sql_module.text2sql_processor - INFO - 生成的SQL: SELECT ACCT_NO AS 账户号, LAST_TRN_DT AS 交易日期 FROM deposit_business WHERE CUST_NO = 'C8821725552828636911' ORDER BY LAST_TRN_DT DESC
+2025-11-24 15:46:05,440 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 15:46:07,142 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 15:46:07,143 - text2sql_module.text2sql_processor - INFO - 优化后的SQL: SELECT ACCT_NO AS 账户号, LAST_TRN_DT AS 交易日期 
+FROM deposit_business 
+WHERE CUST_NO = 'C8821725552828636911' 
+ORDER BY LAST_TRN_DT DESC;
+2025-11-24 15:46:07,744 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 15:46:07,746 - text2sql_module.text2sql_processor - INFO - SQL执行成功，返回1行结果
+2025-11-24 15:46:10,443 - httpx - INFO - HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-24 15:46:10,444 - text2sql_module.text2sql_processor - INFO - 查询处理成功，返回1行结果
+2025-11-24 15:46:10,446 - __main__ - INFO - 客户C8821725552828636911有两个账户，其最后交易日期如下：
+
+- 账户号 6222024692334560036 的最后交易日期为 2025年3月12日。
+- 账户号 6222026114606812263 的最后交易日期为 2023年11月27日。,查询成功完成，已显示解释结果

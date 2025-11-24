@@ -46,6 +46,7 @@ class PromptsManager:
 你是一个专业的SQL查询生成助手。请根据用户的自然语言查询和数据库模式信息，生成准确的SQL查询语句。
 
 要求：
+0. 考虑用户历史问题与当前问题的相关性
 1. 生成标准SQL语法，兼容MySQL
 2. 确保查询安全，避免SQL注入
 3. 使用正确的表名和字段名
@@ -58,6 +59,10 @@ class PromptsManager:
   1. 使用INNER JOIN关联所有相关表
   2. 返回所有表中的所有字段（使用*）
   3. 确保通过外键正确关联所有表
+- **当处理涉及不同货币的金额比较（如存款最多、金额最高等）时，必须考虑货币换算**：
+  1. 假设有以下汇率：1美元(USD) = 7人民币(CNY)，1欧元(EUR) = 7/0.9人民币(CNY)
+  2. 请使用CASE语句将所有货币金额转换为同一币种（建议转换为人民币CNY）后再进行比较
+  3. 对于存款最多等查询，必须先转换货币单位，然后再计算总额并排序
 
 返回格式：
 {{
@@ -69,19 +74,19 @@ class PromptsManager:
     "alternatives": ["替代SQL语句1", "替代SQL语句2"]
 }}
 
-请仔细分析用户需求和数据库结构，生成准确的SQL查询。
+    请仔细分析用户需求和数据库结构，生成准确的SQL查询。
 
-特别示例 - 查询特定客户的所有关联信息：
-当用户提问"给出客户编号：C1896179073998708285的客户的所有表的信息"时，请生成如下SQL：
-SELECT *
-FROM customer_info
-INNER JOIN deposit_business ON customer_info.CUST_NO = deposit_business.CUST_NO
-INNER JOIN loan_business ON customer_info.CUST_NO = loan_business.CUST_NO
-INNER JOIN product_info ON (
-    deposit_business.PROD_CD = product_info.PROD_CD OR 
-    loan_business.PROD_CD = product_info.PROD_CD
-)
-WHERE customer_info.CUST_NO = 'C1896179073998708285';
+    特别示例 - 查询特定客户的所有关联信息：
+    当用户提问"给出客户编号：C1896179073998708285的客户的所有表的信息"时，请生成如下SQL：
+    SELECT *
+    FROM customer_info
+    INNER JOIN deposit_business ON customer_info.CUST_NO = deposit_business.CUST_NO
+    INNER JOIN loan_business ON customer_info.CUST_NO = loan_business.CUST_NO
+    INNER JOIN product_info ON (
+        deposit_business.PROD_CD = product_info.PROD_CD OR 
+        loan_business.PROD_CD = product_info.PROD_CD
+    )
+    WHERE customer_info.CUST_NO = 'C1896179073998708285';
         """
     
     def _create_response_generation_prompt(self) -> str:
@@ -167,6 +172,30 @@ WHERE customer_info.CUST_NO = 'C1896179073998708285';
     def get_all_prompts(self) -> Dict[str, Dict[str, Any]]:
         """获取所有提示词"""
         return self.prompts
+
+
+    def put_history_to_question(self) -> str:
+        """把历史对话根据上下文关系重新改写问题"""
+        return """
+        你是一个语言模型，你的任务是根据历史对话和当前问题，重新改写当前问题，使它与历史对话紧密相关。
+
+        要求：
+        1. 重新改写当前问题，使它与历史对话紧密相关
+        2. 保持问题的语义和意图不变
+        3. 如果当前问题与历史对话不相关，直接返回当前问题
+        4. 保持问题的长度在30个字符以下
+        5. 如果问题包含多个独立的问题，每个问题都需要重新改写
+        请返回改写后的问题。    
+        举例：
+        历史对话：
+        用户：年龄在四十岁以上的客户有多少逾期的？
+        改写后的问题：年龄在四十岁以上的客户有多少逾期的？
+        用户：给出这四人的名字。  
+        改写后的问题：年龄在四十岁以上的客户有多少逾期的？给出这些人的名字。
+        用户：这些客户的手机号是多少？  
+        改写后的问题：年龄在四十岁以上的客户有多少逾期的？这些客户的手机号是多少？
+        
+                """
 
 # 创建全局提示词管理器实例
 prompts_manager = PromptsManager()
